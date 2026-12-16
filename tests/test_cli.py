@@ -214,7 +214,7 @@ def test_uboot_env_and_dump_over_pty(tmp_path: Path, capsys: pytest.CaptureFixtu
         env = json.loads(capsys.readouterr().out)
         assert env["baudrate"] == "115200"
         assert main(["uboot", "env", "-p", bridge.port]) == 0
-        assert "bootdelay=1" in capsys.readouterr().out
+        assert "bootdelay=10" in capsys.readouterr().out  # follows autoboot_delay
         out = tmp_path / "d.bin"
         assert (
             main(
