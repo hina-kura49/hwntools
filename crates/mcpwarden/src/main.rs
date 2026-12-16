@@ -21,6 +21,10 @@ enum Command {
     List {
         /// Config files or project directories. Defaults to well-known locations.
         paths: Vec<PathBuf>,
+
+        /// Search directories recursively for MCP configs (e.g. an extracted rootfs).
+        #[arg(short, long)]
+        recursive: bool,
     },
     /// Print the rule catalogue.
     Rules {
@@ -35,6 +39,12 @@ struct ScanArgs {
     /// Config files or project directories. With no inputs at all, well-known
     /// client config locations are discovered automatically.
     paths: Vec<PathBuf>,
+
+    /// Search directories recursively for MCP configs, e.g. an extracted device root
+    /// filesystem: files named `*mcp*.json` (and other client config names) and JSON files
+    /// that mention `mcpServers`. Symlinks are not followed.
+    #[arg(short, long)]
+    recursive: bool,
 
     /// Tool metadata file (a saved `tools/list` result). Repeatable.
     #[arg(short, long = "tools", value_name = "FILE")]
@@ -135,11 +145,12 @@ fn run(cli: Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
             print_rules(json);
             Ok(ExitCode::SUCCESS)
         }
-        Command::List { paths } => {
+        Command::List { paths, recursive } => {
             let lenient = paths.is_empty();
             let opts = ScanOptions {
                 configs: discovered_or(paths),
                 lenient,
+                recursive,
                 ..ScanOptions::default()
             };
             let rep = mcpwarden::load(&opts)?;
@@ -174,6 +185,7 @@ fn scan(args: ScanArgs) -> Result<ExitCode, Box<dyn std::error::Error>> {
         ignore: args.ignore,
         min_severity: args.min_severity,
         lenient: nothing_given,
+        recursive: args.recursive,
     };
     let rep = mcpwarden::scan(&opts)?;
     let format = if args.json {

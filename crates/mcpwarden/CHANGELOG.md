@@ -32,6 +32,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   and minified files, oversized files, lines over 1000 characters) as a warning.
 
 ### Added
+- `scan -r/--recursive` and `list -r`: search a directory tree for MCP configs, for an
+  extracted device root filesystem where they can be anywhere (`etc/<vendor>/mcp.json`,
+  `root/.vscode/mcp.json`, `home/<user>/.cursor/mcp.json`). Picks up files named `*mcp*.json`,
+  `claude_desktop_config.json`, `.claude.json` and `.gemini/settings.json`, and JSON files of
+  up to 1 MiB that mention `mcpServers`. Symlinks are not followed, `.git` and `node_modules`
+  are skipped, and files without servers are skipped quietly. Without `-r`, an empty
+  directory now suggests it (#58).
 
 - Prebuilt binaries on PyPI: `pip install hwntools-mcpwarden` (or `pipx install hwntools-mcpwarden`)
   installs the `mcpwarden` command without a Rust toolchain. Wheels are built with maturin
