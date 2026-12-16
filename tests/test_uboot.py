@@ -140,7 +140,7 @@ def test_run_timeout(ub: UBoot) -> None:
 
 def test_env_roundtrip(ub: UBoot) -> None:
     env = ub.printenv()
-    assert env["bootdelay"] == "1"
+    assert env["bootdelay"] == "5"  # follows autoboot_delay (the countdown)
     assert ub.getenv("ipaddr") == "192.168.1.10"
     assert ub.getenv("missing") is None
     ub.setenv("myvar", "a; b")

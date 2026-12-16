@@ -23,10 +23,10 @@ ub.interrupt()
 print(ub.printenv()["bootcmd"], ub.dump(0x80000000, 0x1000)[:16].hex())
 ```
 
-`FakeUBoot` prints a boot banner and an autoboot countdown, stops when it receives a key (or
-only a specific `stop_string`, such as `"tpl"`), answers `printenv`, `setenv`, `saveenv`,
-`md.b`, `version`, `echo` and `help`, and "boots Linux" when the countdown runs out or on
-`boot`/`bootm`/`run bootcmd`. The bytes you pass as `memory` are visible at `mem_base`
+`FakeUBoot` prints a boot banner and an autoboot countdown that ticks down once per second like
+U-Boot's, stops when it receives a key (or only a specific `stop_string`, such as `"tpl"`),
+answers `printenv`, `setenv`, `saveenv`, `md.b`, `sf probe`, `sf read`, `version`, `echo` and
+`help`, and "boots Linux" when the countdown runs out or on `boot`/`bootm`/`run bootcmd`. The bytes you pass as `memory` are visible at `mem_base`
 (default `0x80000000`); reads outside it return `0xff`.
 
 Useful constructor arguments:
@@ -36,9 +36,23 @@ Useful constructor arguments:
 | `memory` | `b""` | bytes visible to `md.b` at `mem_base` |
 | `env` | a small router-like environment | initial environment |
 | `prompt` | `"=> "` | the U-Boot prompt |
-| `autoboot_delay` | `1.0` | seconds the countdown waits for a key (`0` boots immediately) |
+| `autoboot_delay` | the env's `bootdelay` | seconds the countdown waits for a key (`0` boots immediately); also sets `bootdelay` |
 | `stop_string` | `None` | only this string stops autoboot |
 | `corrupt_md_every` | `0` | corrupt every N-th `md.b` output, to exercise the dump retries |
+| `flash` | `b""` | contents of the SPI flash behind `sf probe` / `sf read` |
+| `flash_size` | `len(flash)`, or 16 MiB | chip size `sf probe` reports; bytes past `flash` read as `0xff` |
+
+The usual way to get a SPI flash out of a real board, copy it to RAM with `sf read` and dump RAM
+with `md.b`, works the same way:
+
+```python
+flash = open("spi.bin", "rb").read()
+ub = UBoot(SimTube(FakeUBoot(flash=flash)))
+ub.interrupt()
+ub.run("sf probe")                          # SF: Detected w25q128 ... total 16 MiB
+ub.run("sf read 0x82000000 0x50000 0x1000")  # SF: 4096 bytes @ 0x50000 Read: OK
+assert ub.dump(0x82000000, 0x1000) == flash[0x50000:0x51000]
+```
 
 ## A fake Linux console, in-process
 
