@@ -100,7 +100,8 @@ def test_hexdump_offset_outside_the_file(
 ) -> None:
     f = tmp_path / "f.bin"
     f.write_bytes(bytes(0x40))
-    assert main(["hexdump", str(f), "-s", offset]) == 2
+    # "-s=-0x41": argparse before 3.14 takes a bare "-0x41" for an option name.
+    assert main(["hexdump", str(f), f"-s={offset}"]) == 2
     assert "outside the 0x40 bytes" in capsys.readouterr().err
 
 

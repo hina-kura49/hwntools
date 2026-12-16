@@ -528,7 +528,11 @@ def build_parser() -> argparse.ArgumentParser:
     hd = _parser(sub, "hexdump", help="hexdump a file ('-' for stdin)")
     hd.add_argument("file", help="file to read, or - for stdin")
     hd.add_argument(
-        "--offset", "-s", type=_int, default=0, help="where to start; negative counts from the end"
+        "--offset",
+        "-s",
+        type=_int,
+        default=0,
+        help="where to start; negative counts from the end (write -s=-0x100 for hex)",
     )
     hd.add_argument("--length", "-n", type=_int, default=None, help="bytes to show (default: all)")
     hd.add_argument("--width", "-w", type=int, default=16, help="bytes per line")
