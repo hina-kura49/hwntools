@@ -36,6 +36,10 @@ pub struct ScanOptions {
     /// Treat config load failures as warnings (used for auto-discovered files,
     /// which may legitimately contain no MCP servers).
     pub lenient: bool,
+    /// Search directories in `configs` recursively with [`config::find_configs`] (for an
+    /// extracted root filesystem) instead of only their well-known project locations.
+    /// Files found this way are loaded leniently.
+    pub recursive: bool,
 }
 
 /// Result of a scan.
@@ -110,10 +114,31 @@ impl From<LoadError> for ScanError {
 /// below a symlinked directory, is skipped with a warning: the directory may come from
 /// someone else (a cloned repository), and a link would make the report quote whatever file
 /// it points at. A path the user names explicitly is used as given.
-fn expand_configs(paths: &[PathBuf], warnings: &mut Vec<String>) -> Vec<PathBuf> {
+///
+/// The flag next to each path is true for files found by a recursive search.
+fn expand_configs(
+    paths: &[PathBuf],
+    recursive: bool,
+    warnings: &mut Vec<String>,
+) -> Vec<(PathBuf, bool)> {
     let mut out = Vec::new();
     for p in paths {
-        if p.is_dir() {
+        if p.is_dir() && recursive {
+            let (found, symlinks) = config::find_configs(p);
+            for link in &symlinks {
+                warnings.push(format!(
+                    "{}: skipped, it is a symlink (pass the file itself to scan it)",
+                    link.display()
+                ));
+            }
+            if found.is_empty() {
+                warnings.push(format!(
+                    "{}: no MCP config files found below it",
+                    p.display()
+                ));
+            }
+            out.extend(found.into_iter().map(|f| (f, true)));
+        } else if p.is_dir() {
             let (found, symlinks) = config::project_configs(p);
             for link in &symlinks {
                 warnings.push(format!(
@@ -123,13 +148,14 @@ fn expand_configs(paths: &[PathBuf], warnings: &mut Vec<String>) -> Vec<PathBuf>
             }
             if found.is_empty() && symlinks.is_empty() {
                 warnings.push(format!(
-                    "{}: no known MCP config files in directory",
+                    "{}: no known MCP config files in directory \
+                     (use --recursive to search below it)",
                     p.display()
                 ));
             }
-            out.extend(found);
+            out.extend(found.into_iter().map(|f| (f, false)));
         } else {
-            out.push(p.clone());
+            out.push((p.clone(), false));
         }
     }
     out
@@ -139,11 +165,12 @@ fn expand_configs(paths: &[PathBuf], warnings: &mut Vec<String>) -> Vec<PathBuf>
 pub fn load(opts: &ScanOptions) -> Result<ScanReport, ScanError> {
     let mut warnings = Vec::new();
     let mut configs = Vec::new();
-    for path in expand_configs(&opts.configs, &mut warnings) {
+    for (path, searched) in expand_configs(&opts.configs, opts.recursive, &mut warnings) {
+        let lenient = opts.lenient || searched;
         match config::load_config(&path) {
             Ok(cfg) => configs.push(cfg),
-            Err(LoadError::NoServers(_)) if opts.lenient => {}
-            Err(e) if opts.lenient => warnings.push(format!("skipped {e}")),
+            Err(LoadError::NoServers(_)) if lenient => {}
+            Err(e) if lenient => warnings.push(format!("skipped {e}")),
             Err(e) => return Err(e.into()),
         }
     }

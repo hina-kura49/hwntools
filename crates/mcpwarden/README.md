@@ -67,6 +67,7 @@ mcpwarden scan
 # Scan specific files or project directories
 mcpwarden scan ~/.cursor/mcp.json .vscode/mcp.json
 mcpwarden scan path/to/project        # looks for .cursor/mcp.json, .vscode/mcp.json, .mcp.json, ...
+mcpwarden scan -r rootfs/             # every MCP config anywhere below, e.g. an extracted device rootfs
 
 # Add tool metadata (saved tools/list results) for the metadata rules
 mcpwarden scan claude_desktop_config.json -t weather.tools.json -t github.tools.json

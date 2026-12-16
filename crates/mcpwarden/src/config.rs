@@ -565,6 +565,91 @@ pub fn project_candidates(dir: &Path) -> Vec<PathBuf> {
     PROJECT_CONFIGS.iter().map(|rel| dir.join(rel)).collect()
 }
 
+/// JSON files up to this size are opened by [`find_configs`] to look for `"mcpServers"`.
+pub const MAX_SNIFF_BYTES: u64 = 1024 * 1024;
+
+/// Directories [`find_configs`] does not enter.
+const SKIP_TREE_DIRS: [&str; 2] = [".git", "node_modules"];
+
+/// Whether a file name alone says it is an MCP client configuration.
+fn is_config_name(path: &Path) -> bool {
+    let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+        return false;
+    };
+    let name = name.to_ascii_lowercase();
+    if !name.ends_with(".json") {
+        return false;
+    }
+    name.contains("mcp")
+        || name == "claude_desktop_config.json"
+        || name == ".claude.json"
+        || (name == "settings.json"
+            && path
+                .parent()
+                .and_then(Path::file_name)
+                .is_some_and(|d| d == ".gemini"))
+}
+
+/// Whether a (small) JSON file mentions an `mcpServers` container.
+fn mentions_mcp_servers(path: &Path) -> bool {
+    let Ok(file) = std::fs::File::open(path) else {
+        return false;
+    };
+    let mut buf = Vec::new();
+    if file.take(MAX_SNIFF_BYTES).read_to_end(&mut buf).is_err() {
+        return false;
+    }
+    buf.windows(b"mcpServers".len()).any(|w| w == b"mcpServers")
+}
+
+/// Every MCP client configuration below `root`, as `(files, symlinks)`, for trees such as
+/// an extracted device root filesystem where the configs can be anywhere.
+///
+/// A file counts when its name says so (`*mcp*.json`, `claude_desktop_config.json`,
+/// `.claude.json`, `.gemini/settings.json`) or when it is a `.json` file of at most
+/// [`MAX_SNIFF_BYTES`] that mentions `mcpServers`. Links are never followed, so the walk
+/// stays inside `root`; links with a config name are returned as `symlinks` for the caller
+/// to report. `.git` and `node_modules` are not entered. Files come in path order.
+pub fn find_configs(root: &Path) -> (Vec<PathBuf>, Vec<PathBuf>) {
+    let mut files = Vec::new();
+    let mut symlinks = Vec::new();
+    let walker = walkdir::WalkDir::new(root)
+        .follow_links(false)
+        .sort_by_file_name()
+        .into_iter()
+        .filter_entry(|e| {
+            !(e.depth() > 0
+                && e.file_type().is_dir()
+                && e.file_name()
+                    .to_str()
+                    .is_some_and(|n| SKIP_TREE_DIRS.contains(&n)))
+        });
+    for entry in walker.filter_map(Result::ok) {
+        let path = entry.path();
+        let ft = entry.file_type();
+        if ft.is_symlink() {
+            if is_config_name(path) {
+                symlinks.push(path.to_path_buf());
+            }
+            continue;
+        }
+        if !ft.is_file() {
+            continue;
+        }
+        let is_json = path
+            .extension()
+            .is_some_and(|e| e.eq_ignore_ascii_case("json"));
+        if !is_json {
+            continue;
+        }
+        let small = entry.metadata().is_ok_and(|m| m.len() <= MAX_SNIFF_BYTES);
+        if is_config_name(path) || (small && mentions_mcp_servers(path)) {
+            files.push(entry.into_path());
+        }
+    }
+    (files, symlinks)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
