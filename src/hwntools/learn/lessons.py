@@ -404,6 +404,7 @@ A real 16 MiB flash takes about half an hour at 115200 baud; the lab flash is 32
         _check_dump,
         "04-dump-the-flash/",
         timeout=90.0,
+        extra={"saves_flash_bin": True},
     ),
     Lesson(
         5,
@@ -430,6 +431,7 @@ stale backup copy can hold settings you would never see with printenv.
         ],
         _check_analyze,
         "05-analyze-the-firmware/",
+        extra={"uses_flash_bin": True},
     ),
     Lesson(
         6,
