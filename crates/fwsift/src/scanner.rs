@@ -169,6 +169,19 @@ impl FileId {
             ino: meta.ino(),
         }
     }
+
+    /// The same identity, taken from the directory walk.
+    pub fn of_walk(meta: &walkdir::Metadata) -> Self {
+        #[cfg(unix)]
+        use walkdir::os::unix::MetadataExt;
+        FileId {
+            len: meta.len(),
+            #[cfg(unix)]
+            dev: meta.dev(),
+            #[cfg(unix)]
+            ino: meta.ino(),
+        }
+    }
 }
 
 /// Read a file found by the walk, refusing anything that is no longer the regular file
@@ -270,7 +283,7 @@ pub fn scan_rootfs(root: &Path, opts: &Options) -> Result<ScanResult> {
             if meta.len() > opts.max_file_size {
                 res.stats.skipped_large += 1;
             } else {
-                files.push((rel, entry.into_path(), FileId::of(&meta)));
+                files.push((rel, entry.into_path(), FileId::of_walk(&meta)));
             }
         }
     }
