@@ -43,6 +43,13 @@ connected devices as hostile input.
   that are not on `main` and pin maturin, the Rust toolchain, `build` and `twine`.
 
 ### Changed
+- `hwn` CLI (#59): every option has a help line and shows its default; `--backend` says that
+  `auto` may start unblob in Docker. Addresses and sizes accept `k`/`M`/`G` suffixes
+  (`--size 16M`, binary units) and a bad value says "expected a number like 0x1000000, 16M or
+  16777216" instead of "invalid _int value". `--json` on `autobaud`, `entropy` and
+  `uboot dump` (addr, size, bytes, sha256, resumed_from). `hwn hexdump -s` with a negative
+  offset counts from the end and prints the real offsets; an offset outside the file is an
+  error (exit 2) instead of an empty dump.
 - `pip install hwntools` now installs fwsift, bootlint, baudhound and mcpwarden as well (they
   were only in the `tools` extra). They come as prebuilt binaries from PyPI and are limited to
   the platforms that have wheels (Linux x86_64/aarch64 with glibc or musl, macOS x86_64/arm64,
