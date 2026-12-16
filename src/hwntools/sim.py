@@ -18,6 +18,7 @@ These fakes model the behaviour that matters for scripting (echo, prompts, autob
 from __future__ import annotations
 
 import contextlib
+import math
 import os
 import shlex
 import subprocess
@@ -175,14 +176,29 @@ def _split_commands(line: str) -> list[str]:
 
 
 class FakeUBoot(_LineDevice):
-    """A U-Boot console with autoboot countdown, env and a memory region for ``md.b``.
+    """A U-Boot console with autoboot countdown, env, a SPI flash and a memory region for ``md.b``.
 
     Args:
         memory: bytes visible at ``mem_base``.
         env: initial environment.
         autoboot_delay: seconds the countdown waits for a key (``0`` = boot immediately).
+            Defaults to the env's ``bootdelay`` (``1`` if unset). When given, ``bootdelay`` in
+            the env is set to match, so ``printenv bootdelay`` shows the countdown's start.
         stop_string: if set, only this string (e.g. ``"tpl"``) stops autoboot.
         corrupt_md_every: corrupt one byte of every N-th ``md.b`` output (tests retries).
+        flash: contents of the simulated SPI flash, read with ``sf probe`` and
+            ``sf read <addr> <offset> <len>`` (then dump RAM with ``md.b``).
+        flash_size: size of the flash chip reported by ``sf probe``. Defaults to ``len(flash)``,
+            or 16 MiB without *flash*. Bytes past the end of *flash* read as erased (``0xff``).
+
+    Example::
+
+        flash = open("spi.bin", "rb").read()
+        ub = UBoot(SimTube(FakeUBoot(flash=flash)))
+        ub.interrupt()
+        ub.run("sf probe")
+        ub.run("sf read 0x82000000 0x50000 0x1000")
+        data = ub.dump(0x82000000, 0x1000)  # == flash[0x50000:0x51000]
     """
 
     BANNER = (
@@ -198,10 +214,12 @@ class FakeUBoot(_LineDevice):
         mem_base: int = 0x80000000,
         env: Mapping[str, str] | None = None,
         prompt: str = "=> ",
-        autoboot_delay: float = 1.0,
+        autoboot_delay: float | None = None,
         stop_string: str | None = None,
         corrupt_md_every: int = 0,
         max_md_count: int = 0x10000,
+        flash: bytes = b"",
+        flash_size: int | None = None,
     ) -> None:
         super().__init__()
         self.memory = bytearray(memory)
@@ -219,8 +237,18 @@ class FakeUBoot(_LineDevice):
                 "serverip": "192.168.1.2",
             }
         )
+        if autoboot_delay is None:
+            try:
+                autoboot_delay = float(self.env.get("bootdelay", "1"))
+            except ValueError:
+                autoboot_delay = 1.0
+        elif "bootdelay" in self.env:
+            self.env["bootdelay"] = str(max(0, math.ceil(autoboot_delay)))
         self.prompt = prompt
         self.autoboot_delay = autoboot_delay
+        self.flash = bytes(flash)
+        self.flash_size = flash_size if flash_size is not None else (len(flash) or 16 << 20)
+        self._probed = False
         self.stop_string = stop_string
         self.corrupt_md_every = corrupt_md_every
         self.max_md_count = max_md_count
@@ -230,13 +258,24 @@ class FakeUBoot(_LineDevice):
         self.commands: list[str] = []
         self._stop_buf = ""
         self._deadline = time.monotonic() + autoboot_delay
+        self._shown = max(1, math.ceil(autoboot_delay))
         self.emit(self.BANNER)
-        self.emit(f"Hit any key to stop autoboot: {max(1, int(autoboot_delay + 0.999)):2d} ")
+        self.emit(f"Hit any key to stop autoboot: {self._shown:2d} ")
 
     # -- autoboot
     def tick(self) -> None:
-        if self.state == "booting" and time.monotonic() >= self._deadline:
+        if self.state != "booting":
+            return
+        left = self._deadline - time.monotonic()
+        if left <= 0:
+            self.emit("\b\b\b 0 ")
             self._boot()
+            return
+        # Like U-Boot, rewrite the digits in place once per second.
+        secs = math.ceil(left)
+        if secs < self._shown:
+            self._shown = secs
+            self.emit(f"\b\b\b{secs:2d} ")
 
     def _boot(self) -> None:
         self.state = "linux"
@@ -317,10 +356,68 @@ class FakeUBoot(_LineDevice):
             self._say(" ".join(args))
         elif name in ("boot", "bootm", "run") and (name != "run" or args[:1] == ["bootcmd"]):
             self._boot()
+        elif name == "sf":
+            self._sf(args)
         elif name == "help":
-            self._say("md      - memory display\r\nprintenv- print environment variables")
+            self._say(self.nl.join(f"{cmd:<8}- {text}" for cmd, text in self.HELP))
         else:
             self._say(f"Unknown command '{name}' - try 'help'")
+
+    HELP = (
+        ("boot", "boot default, i.e., run 'bootcmd'"),
+        ("bootm", "boot application image from memory"),
+        ("echo", "echo args to console"),
+        ("help", "print command description/usage"),
+        ("md", "memory display"),
+        ("printenv", "print environment variables"),
+        ("run", "run commands in an environment variable"),
+        ("saveenv", "save environment variables to persistent storage"),
+        ("setenv", "set environment variables"),
+        ("sf", "SPI flash sub-system"),
+        ("version", "print monitor, compiler and linker version"),
+    )
+
+    def _flash_size_text(self) -> str:
+        size = self.flash_size
+        if size >= 1 << 20 and size % (1 << 20) == 0:
+            return f"{size >> 20} MiB"
+        if size % 1024 == 0:
+            return f"{size >> 10} KiB"
+        return f"{size} Bytes"
+
+    def _sf(self, args: list[str]) -> None:
+        usage = "Usage:\r\nsf probe [[bus:]cs]\r\nsf read addr offset|partition len"
+        if args[:1] == ["probe"]:
+            self._probed = True
+            self._say(
+                "SF: Detected w25q128 with page size 256 Bytes, erase size 4 KiB, "
+                f"total {self._flash_size_text()}"
+            )
+            return
+        if args[:1] != ["read"] or len(args) != 4:
+            self._say(usage)
+            return
+        if not self._probed:
+            self._say("No SPI flash selected. Please run `sf probe'")
+            return
+        try:
+            addr, off, size = (int(a, 16) for a in args[1:])
+        except ValueError:
+            self._say(usage)
+            return
+        if off + size > self.flash_size:
+            self._say(f"ERROR: attempting read past flash size ({self.flash_size:#x})")
+            return
+        start = addr - self.mem_base
+        if start < 0:
+            self._say(f"## Error: address {addr:#x} is below RAM at {self.mem_base:#x}")
+            return
+        data = self.flash[off : off + size].ljust(size, b"\xff")  # erased past the image
+        if len(self.memory) < start + size:
+            self.memory.extend(b"\x00" * (start + size - len(self.memory)))
+        self.memory[start : start + size] = data
+        self._say(f"device 0 offset {off:#x}, size {size:#x}")
+        self._say(f"SF: {size} bytes @ {off:#x} Read: OK")
 
     def _printenv(self, args: list[str]) -> None:
         if args:
@@ -446,9 +543,12 @@ class FakeLinuxShell(_LineDevice):
         if self.path is not None:
             env["PATH"] = self.path
         try:
+            # One pipe for both streams: on a serial console stdout and stderr are the same tty,
+            # so error text comes out in order, before the next prompt.
             proc = subprocess.run(
                 ["/bin/sh", "-c", line],
-                capture_output=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
                 cwd=self.cwd,
                 env=env,
                 timeout=30,
@@ -456,8 +556,7 @@ class FakeLinuxShell(_LineDevice):
             )
         except subprocess.TimeoutExpired:
             return "sh: command timed out" + self.nl
-        out = proc.stdout + proc.stderr
-        return out.decode("latin-1").replace("\n", self.nl)
+        return proc.stdout.decode("latin-1").replace("\n", self.nl)
 
 
 class PtyBridge:

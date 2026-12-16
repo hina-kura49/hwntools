@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Simulator: `FakeUBoot` understands `sf probe` and `sf read <addr> <offset> <len>`, backed by
+  the new `flash=` (and `flash_size=`) arguments, so "copy the SPI flash to RAM, then dump RAM"
+  can be scripted before the board arrives. `help` lists every command it answers (#8, #54).
+
 ### Security
 Fixes from an audit that treated firmware images, extracted trees, capture files, MCP configs and
 connected devices as hostile input.
@@ -46,6 +51,10 @@ connected devices as hostile input.
 - `hwn learn`: passing lesson 4 saves the dump as `hwn-learn/flash.bin`, and `hwn learn 5`
   writes it from the lab image when it is missing, so lesson 5's `hwn sigs flash.bin`,
   `hwn entropy` and `hwn fw unpack` work in the terminal track as they do on the web (#55).
+- Simulator: `FakeUBoot`'s countdown starts from the env's `bootdelay` (or sets `bootdelay` to
+  `autoboot_delay`) and ticks down once per second like U-Boot's. `FakeLinuxShell` sends stderr
+  through the same pipe as stdout, so `LinuxShell.run()` returns error messages in order, as on
+  a serial console, instead of losing them after the end marker (#54).
 - `pip install hwntools` now installs fwsift, bootlint, baudhound and mcpwarden as well (they
   were only in the `tools` extra). They come as prebuilt binaries from PyPI and are limited to
   the platforms that have wheels (Linux x86_64/aarch64 with glibc or musl, macOS x86_64/arm64,

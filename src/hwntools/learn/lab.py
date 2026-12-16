@@ -166,7 +166,7 @@ def firmware(
 
 # --------------------------------------------------------------------------- the device
 class LabUBoot(FakeUBoot):
-    """``FakeUBoot`` with a SPI flash behind ``sf probe`` / ``sf read``.
+    """``FakeUBoot`` with the lab firmware in its SPI flash and a loose-wire mode.
 
     Args:
         flash: the SPI flash contents (default: :func:`firmware`).
@@ -176,42 +176,24 @@ class LabUBoot(FakeUBoot):
     """
 
     def __init__(self, flash: bytes | None = None, unplug_after_md: int = 0, **kwargs: object):
-        self.flash = flash if flash is not None else firmware()
         self.unplug_after_md = unplug_after_md
-        self._probed = False
         kwargs.setdefault("env", dict(LIVE_ENV))
         kwargs.setdefault("autoboot_delay", 3.0)
         super().__init__(
             memory=b"\x00" * 0x100000,
             mem_base=RAM_ADDR,
+            flash=flash if flash is not None else firmware(),
+            flash_size=16 << 20,  # a w25q128 with the image at its start
             **kwargs,  # type: ignore[arg-type]
         )
 
     def _run(self, cmd: str) -> None:  # extends FakeUBoot's command table
         argv = cmd.split()
-        if argv[:2] == ["sf", "probe"]:
-            self._probed = True
-            self._say(
-                "SF: Detected w25q128 with page size 256 Bytes, erase size 4 KiB, total 16 MiB"
-            )
-        elif argv[:2] == ["sf", "read"] and len(argv) == 5:
-            if not self._probed:
-                self._say("No SPI flash selected. Please run `sf probe'")
-                return
-            addr, off, size = (int(a, 16) for a in argv[2:])
-            data = self.flash[off : off + size].ljust(size, b"\xff")  # erased past the image
-            start = addr - self.mem_base
-            self.memory[start : start + len(data)] = data
-            self._say(f"device 0 offset 0x{off:x}, size 0x{size:x}")
-            self._say(f"SF: {size} bytes @ {off:#x} Read: OK")
-        elif argv[:1] == ["sf"]:
-            self._say("Usage: sf probe | sf read addr offset len")
-        else:
-            is_md = argv[:1] in (["md.b"], ["md"])
-            if is_md and self.unplug_after_md and self.md_calls >= self.unplug_after_md:
-                self.close()  # the console goes silent mid-dump
-                return
-            super()._run(cmd)
+        is_md = argv[:1] in (["md.b"], ["md"])
+        if is_md and self.unplug_after_md and self.md_calls >= self.unplug_after_md:
+            self.close()  # the console goes silent mid-dump
+            return
+        super()._run(cmd)
 
 
 def device(**kwargs: object) -> SimTube:
