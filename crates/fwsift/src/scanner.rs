@@ -196,13 +196,13 @@ pub fn read_verified(path: &Path, expect: &FileId, max_len: u64) -> std::io::Res
 }
 
 #[cfg(unix)]
-fn mode_of(meta: &std::fs::Metadata) -> Option<u32> {
-    use std::os::unix::fs::PermissionsExt;
+fn mode_of(meta: &walkdir::Metadata) -> Option<u32> {
+    use walkdir::os::unix::PermissionsExt;
     Some(meta.permissions().mode())
 }
 
 #[cfg(not(unix))]
-fn mode_of(_meta: &std::fs::Metadata) -> Option<u32> {
+fn mode_of(_meta: &walkdir::Metadata) -> Option<u32> {
     None
 }
 
