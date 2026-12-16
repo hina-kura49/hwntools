@@ -243,6 +243,13 @@ class Learn:
         self.say()
         self.say(lesson.intro)
         self.say()
+        if lesson.extra.get("uses_flash_bin") and self._save_flash_bin():
+            self.say(
+                self.s("Note: ", "bold")
+                + f"{self._shown(self.flash_bin)} was missing, so it now holds the lab's flash "
+                "(what lesson 4 dumps)."
+            )
+            self.say()
         state = "created" if created else "already there, kept"
         self.say(self.s("Your exercise: ", "bold") + f"{self._shown(path)} ({state})")
         self.say("Fill in the TODOs, then:")
@@ -255,6 +262,21 @@ class Learn:
             self.say(self.s("Hands-on: ", "bold") + lesson.interactive)
         self.say(self.s(f"Longer version: {docs_url(lesson)}", "dim"))
         return 0
+
+    @property
+    def flash_bin(self) -> Path:
+        """Where lesson 4's dump is kept for lessons 5 and later."""
+        return self.workspace / "flash.bin"
+
+    def _save_flash_bin(self) -> bool:
+        """Write the lab's flash image to ``flash.bin`` unless it is already there."""
+        if self.flash_bin.exists():
+            return False
+        from .lab import firmware
+
+        self.workspace.mkdir(parents=True, exist_ok=True)
+        self.flash_bin.write_bytes(firmware())
+        return True
 
     def _scaffold(self, lesson: Lesson, overwrite: bool = False) -> bool:
         path = self.path_of(lesson)
@@ -284,6 +306,11 @@ class Learn:
                 self.s(f"{self.s.ok} Lesson {lesson.number} {word}: ", "green", "bold")
                 + result.message
             )
+            # The check verified the dump byte for byte against the lab image, so keep that
+            # image where the next lessons expect it.
+            if lesson.extra.get("saves_flash_bin") and not result.skipped:
+                self._save_flash_bin()
+                self.say(f"Saved the dump as {self._shown(self.flash_bin)} for the next lessons.")
             nxt = self.progress.next_lesson()
             if nxt is None:
                 if first_time:

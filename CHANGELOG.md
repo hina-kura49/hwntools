@@ -43,6 +43,9 @@ connected devices as hostile input.
   that are not on `main` and pin maturin, the Rust toolchain, `build` and `twine`.
 
 ### Changed
+- `hwn learn`: passing lesson 4 saves the dump as `hwn-learn/flash.bin`, and `hwn learn 5`
+  writes it from the lab image when it is missing, so lesson 5's `hwn sigs flash.bin`,
+  `hwn entropy` and `hwn fw unpack` work in the terminal track as they do on the web (#55).
 - `pip install hwntools` now installs fwsift, bootlint, baudhound and mcpwarden as well (they
   were only in the `tools` extra). They come as prebuilt binaries from PyPI and are limited to
   the platforms that have wheels (Linux x86_64/aarch64 with glibc or musl, macOS x86_64/arm64,
