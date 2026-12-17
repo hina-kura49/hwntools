@@ -62,6 +62,38 @@ connected devices as hostile input.
   `uboot dump` (addr, size, bytes, sha256, resumed_from). `hwn hexdump -s` with a negative
   offset counts from the end and prints the real offsets; an offset outside the file is an
   error (exit 2) instead of an empty dump.
+- **The data processing moves to Rust.** A Rust core, `hwntools._native` (built from
+  `crates/hwntools-core` with PyO3 bindings in `crates/hwntools-py`), now does the signature
+  scan (`find_signatures`, about 13x faster), entropy (about 30x), the CRCs (CRC-32C about
+  100x) and the `md.b` / `printenv` parsers, with results identical to the Python code they
+  replace. The Python API is unchanged. Wheels are built per platform by maturin (abi3, one
+  per platform for every Python from 3.10); building from the sdist needs a Rust toolchain.
+  `Signature.parse` also takes the name of a built-in parser (`"uimage"`, `"jffs2"`, ...);
+  custom Python parsers still work. The `HWNTOOLS_NO_NATIVE` switch and
+  `hwntools._backend` are gone: there is no second, pure-Python implementation.
+- **The built-in extractor moves to Rust as well** (`unpack(backend="python")` and the
+  post-scan after unblob/binwalk): tar, cpio, ZIP, gzip/xz/LZMA/bzip2, uImage, FDT/FIT,
+  `IKCFG`, U-Boot environments and the SquashFS/UBI/JFFS2 hand-off, with the same limits,
+  file names, warnings and notes, and the path guard (`safe_join`, `safe_dir`) with it.
+  `FallbackExtractor`, `Limits`, `UnsafePathError` and `ExtractionLimitError` keep their
+  Python API; the GIL is released while it works. Decompression uses zlib-rs and
+  libbz2-rs-sys (Rust ports of zlib and libbzip2) and liblzma built from its vendored
+  sources. Corrupt tar, ZIP, bzip2 or LZMA data inside an archive is now a warning on that
+  archive or member instead of an exception that ended the whole unpack.
+- **The tube engine, the utilities and the device helpers' parsing move to Rust as well.**
+  `Tube.buffer` is now a Rust receive buffer (`hwntools._native.RecvBuffer`) that compares equal
+  to `bytes` and supports `len()`, `bytes()`, `in` and slicing; the delimiter search and
+  `max_buffer` live there. `remote` and `process` read through a background thread in Rust (TCP
+  socket and stdout pipe) with a bounded queue, without holding the GIL;
+  `remote.from_socket()` takes the socket over. `recvregex()` still matches with Python's
+  `re`, and the loops around `_recv_raw()` stay in Python so that `SimTube` and other Python
+  tubes work as before; serial ports stay on pyserial. `cyclic`/`cyclic_find` (about 50-130x
+  faster), `hexdump`, `xor` (about 60x), `printable_ratio`, `safe_text`, the autobaud score,
+  the flashrom `Found ...` parser, OpenOCD reply handling (`catch` results, `read_memory`,
+  `mem2array`, `reg`, `write_memory` commands, Tcl quoting), the Linux shell prompt
+  classification and command framing, U-Boot echo removal, `setenv` quoting and `bootargs`
+  merging, and the console's hex view and log timestamps are computed in Rust, with the same
+  results as before on several hundred thousand differential test inputs.
 - `pip install hwntools` now installs fwsift, bootlint, baudhound and mcpwarden as well (they
   were only in the `tools` extra). They come as prebuilt binaries from PyPI and are limited to
   the platforms that have wheels (Linux x86_64/aarch64 with glibc or musl, macOS x86_64/arm64,
@@ -76,7 +108,18 @@ connected devices as hostile input.
   platform, and points `cargo install` at this repository
   (`cargo install --git https://github.com/reflex-hs/hwntools fwsift`).
 
+### Deprecated
+- `remote.sock` and `OpenOCD.sock` now return a duplicate of the connection's socket and warn
+  with `DeprecationWarning`; they will be removed in the next release. Socket options and
+  `getpeername()` work on it, but reading from it takes data away from the tube, which reads the
+  socket in Rust. The duplicate is closed with the tube.
+
 ### Fixed
+- `remote(strip_telnet=True)` removes a Telnet IAC sequence that arrives split across two reads
+  instead of passing half of it through as data (#49).
+- `cyclic()` with a one-letter alphabet no longer crashes with `IndexError`, `cyclic(alphabet=b"")`
+  returns `b""`, and `cyclic_find()` returns `-1` instead of a bogus negative offset when the
+  needle is shorter than `n` (an empty needle raises `ValueError`).
 - `fw analyze` no longer reports `Findings: none` when nothing was scanned: a missing fwsift
   or bootlint, a scan that failed, or an image where no root filesystem was found now gives
   `Findings: not scanned (...)`. `AnalysisResult` has `scanned` and `not_scanned`, the JSON

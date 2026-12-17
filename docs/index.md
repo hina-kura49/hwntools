@@ -196,7 +196,7 @@ Flashrom().read(<u>"flash.bin"</u>)</code></pre>
 <div class="hwn-section" markdown="0">
 <div class="hwn-stages__head hwn-in">
 <p class="hwn-big">Install in one line.<br><span>Script the board today.</span></p>
-<p class="hwn-stages__sub">A pure-Python core with the Reflex Rust tools prebuilt in the wheel. Nothing to compile, nothing else to set up.</p>
+<p class="hwn-stages__sub">A Rust core and the Reflex Rust tools, prebuilt in the wheel. Nothing to compile, nothing else to set up.</p>
 </div>
 <div class="hwn-install hwn-in">
 <div class="hwn-install__main">
