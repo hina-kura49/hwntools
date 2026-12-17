@@ -137,6 +137,11 @@
 
   // Day / night switch in the header. It drives Material's own palette inputs, so the choice is
   // stored and restored exactly as before; Material's three-state button is hidden.
+  var STARS = [[22, 28, 2.4, 0], [40, 70, 1.8, 1], [12, 66, 1.4, 2], [52, 24, 1.6, 3], [30, 48, 1.2, 4]]
+    .map(function (s) {
+      return '<b style="left:' + s[0] + '%;top:' + s[1] + '%;--s:' + s[2] + 'px;--d:' + s[3] + '"></b>';
+    }).join("");
+
   function wireThemeSwitch() {
     var form = document.querySelector('[data-md-component="palette"]');
     if (!form || form.parentNode.querySelector(".hwn-theme")) return;
@@ -149,7 +154,7 @@
     btn.setAttribute("role", "switch");
     btn.innerHTML =
       '<span class="hwn-theme__sky"><i class="hwn-theme__cloud"></i><i class="hwn-theme__cloud hwn-theme__cloud--2"></i>' +
-      '<i class="hwn-theme__stars"></i></span><span class="hwn-theme__knob"><i></i></span>';
+      '<i class="hwn-theme__stars">' + STARS + '</i></span><span class="hwn-theme__knob"><i></i></span>';
     form.classList.add("hwn-palette-hidden");
     form.parentNode.insertBefore(btn, form.nextSibling);
     function sync() {
@@ -160,9 +165,22 @@
     }
     btn.addEventListener("click", function () {
       var input = document.body.getAttribute("data-md-color-scheme") === "slate" ? light : dark;
-      input.checked = true;
-      input.dispatchEvent(new Event("change", { bubbles: true }));
-      setTimeout(sync, 0);
+      var flip = function () {
+        input.checked = true;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+        sync();
+      };
+      if (!document.startViewTransition || reduce.matches) { flip(); return; }
+      // The new colours spread out in a circle from the switch.
+      var r = btn.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var root = document.documentElement.style;
+      root.setProperty("--hwn-x", x + "px");
+      root.setProperty("--hwn-y", y + "px");
+      root.setProperty("--hwn-r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+      // Let the knob start moving first, then reveal the page.
+      btn.setAttribute("aria-checked", String(input === dark));
+      setTimeout(function () { document.startViewTransition(flip); }, 120);
     });
     new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
     sync();

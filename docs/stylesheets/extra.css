@@ -715,3 +715,59 @@
 .hwn-theme[aria-checked="true"] .hwn-theme__stars { animation: hwn-twinkle 2.4s ease-in-out infinite 0.7s; }
 @keyframes hwn-twinkle { 50% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .hwn-theme[aria-checked="true"] .hwn-theme__stars { animation: none; } }
+
+
+/* ---- Day / night switch, Apple-style motion. A spring curve (linear() from a damped spring),
+   a knob that stretches while pressed, a sun that rolls over into the moon, clouds that drift
+   off, stars that come out one by one, and a circular reveal of the new colours from the
+   switch (View Transitions). ---- */
+:root { --hwn-spring: linear(0, 0.03, 0.107, 0.212, 0.331, 0.453, 0.569, 0.675, 0.768, 0.847, 0.911, 0.96, 0.998, 1.024, 1.041, 1.05, 1.054, 1.054, 1.05, 1.045, 1.039, 1.032, 1.026, 1.02, 1.014, 1.01, 1.006, 1.003, 1.001, 0.999, 0.998, 0.997, 0.997, 0.997, 0.997, 0.997, 1); }
+.hwn-theme__knob {
+  width: calc(var(--k) + var(--stretch, 0px));
+  transition: transform 0.75s var(--hwn-spring), width 0.35s var(--hwn-spring), background 0.6s var(--hwn-ease), box-shadow 0.6s var(--hwn-ease);
+}
+.hwn-theme:active { --stretch: 0.4rem; }
+.hwn-theme[aria-checked="true"] .hwn-theme__knob {
+  transform: translateX(calc(var(--w) - var(--h) - var(--stretch, 0px)));
+}
+.hwn-theme__knob::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: conic-gradient(from 0deg, rgba(255,255,255,.0), rgba(255,255,255,.55) 12%, rgba(255,255,255,0) 25%, rgba(255,255,255,0) 100%);
+  opacity: .5; transition: transform 0.75s var(--hwn-spring), opacity .6s var(--hwn-ease);
+}
+.hwn-theme[aria-checked="true"] .hwn-theme__knob::before { transform: rotate(200deg); opacity: .25; }
+.hwn-theme__knob i { transition: opacity 0.45s var(--hwn-ease) 0.15s, transform 0.75s var(--hwn-spring); transform: rotate(-120deg) scale(.6); }
+.hwn-theme[aria-checked="true"] .hwn-theme__knob i { transform: none; }
+.hwn-theme__sky { transition: background 0.6s var(--hwn-ease); }
+.hwn-theme__sky::after { transition: opacity 0.6s var(--hwn-ease); }
+.hwn-theme__cloud { animation: hwn-drift 6s ease-in-out infinite alternate; }
+.hwn-theme__cloud--2 { animation-duration: 8s; animation-delay: -3s; }
+@keyframes hwn-drift { to { translate: -0.25rem 0; } }
+.hwn-theme__cloud { transition: transform 0.6s var(--hwn-ease), opacity 0.4s var(--hwn-ease); }
+.hwn-theme[aria-checked="true"] .hwn-theme__cloud { transform: translate(0.6rem, 1rem) scale(.7); opacity: 0; }
+.hwn-theme__stars { transition: opacity 0.2s, transform 0.2s; transform: none; opacity: 1; background: none; }
+.hwn-theme__stars b {
+  position: absolute; width: var(--s, 2px); height: var(--s, 2px); border-radius: 50%; background: #fff;
+  box-shadow: 0 0 3px rgba(255,255,255,.8);
+  opacity: 0; transform: scale(0);
+  transition: opacity .3s var(--hwn-ease), transform .5s var(--hwn-spring);
+}
+.hwn-theme[aria-checked="true"] .hwn-theme__stars { animation: none; }
+.hwn-theme[aria-checked="true"] .hwn-theme__stars b {
+  opacity: 1; transform: none; transition-delay: calc(0.25s + var(--d) * 70ms);
+  animation: hwn-twinkle-star 2.6s ease-in-out infinite; animation-delay: calc(1s + var(--d) * 400ms);
+}
+@keyframes hwn-twinkle-star { 50% { opacity: .35; transform: scale(.7); } }
+
+/* Circular reveal of the new colour scheme, from the switch. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: hwn-reveal 0.75s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes hwn-reveal {
+  from { clip-path: circle(0 at var(--hwn-x, 90%) var(--hwn-y, 0)); }
+  to { clip-path: circle(var(--hwn-r, 150vmax) at var(--hwn-x, 90%) var(--hwn-y, 0)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hwn-theme__cloud, .hwn-theme[aria-checked="true"] .hwn-theme__stars b { animation: none; }
+  ::view-transition-new(root) { animation: none; }
+}
