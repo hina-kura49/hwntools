@@ -192,3 +192,187 @@
     width: 88px;
   }
 }
+
+/* ---- Home page motion (docs/javascripts/home.js). ---- */
+
+.hwn-hero img { animation: hwn-float 6s ease-in-out infinite; }
+@keyframes hwn-float { 50% { transform: translateY(-6px); } }
+
+.hwn-hero .hwn-tagline b { font-size: 1.35rem; color: var(--md-default-fg-color); }
+
+/* The words in the tagline take turns. */
+.hwn-rotator {
+  position: relative;
+  display: inline-block;
+  width: 5.2em;
+  height: 1.4em;
+  overflow: hidden;
+  vertical-align: bottom;
+  text-align: right;
+  color: var(--rx-primary);
+  font-weight: 600;
+}
+[data-md-color-scheme="slate"] .hwn-rotator { color: var(--rx-lavender); }
+.hwn-rotator span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: hwn-word 10s infinite;
+}
+.hwn-rotator span:nth-child(2) { animation-delay: 2s; }
+.hwn-rotator span:nth-child(3) { animation-delay: 4s; }
+.hwn-rotator span:nth-child(4) { animation-delay: 6s; }
+.hwn-rotator span:nth-child(5) { animation-delay: 8s; }
+@keyframes hwn-word {
+  0% { opacity: 0; transform: translateY(100%); }
+  3%, 17% { opacity: 1; transform: none; }
+  20%, 100% { opacity: 0; transform: translateY(-100%); }
+}
+
+/* The page title repeats the header; keep it for screen readers only. */
+.md-content:has(.hwn-hero) h1:first-of-type {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* UART -> U-Boot -> flash.bin -> findings, with a pulse running along the wires. */
+.hwn-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 1rem;
+}
+.hwn-flow__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+}
+.hwn-flow__step img { width: 56px; height: 56px; transition: transform 0.3s; }
+.hwn-flow__step:hover img { transform: translateY(-4px) scale(1.08); }
+.hwn-flow__wire {
+  position: relative;
+  flex: 1;
+  max-width: 7rem;
+  height: 3px;
+  border-radius: 2px;
+  margin: 0 0.4rem 1.2rem;
+  background: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+}
+.hwn-flow__wire::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -30%;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, var(--rx-primary), var(--rx-green));
+  animation: hwn-pulse 3s linear infinite;
+}
+.hwn-flow__wire:nth-of-type(4)::after { animation-delay: 1s; }
+.hwn-flow__wire:nth-of-type(6)::after { animation-delay: 2s; }
+@keyframes hwn-pulse { 0% { left: -30%; } 33%, 100% { left: 100%; } }
+
+/* The script on the left, its output replayed on the right. */
+.hwn-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+@media screen and (max-width: 59.9375em) {
+  .hwn-demo { grid-template-columns: minmax(0, 1fr); }
+}
+.hwn-demo__code .highlight { margin: 0; height: 100%; }
+.hwn-demo__code pre { margin: 0; height: 100%; }
+.hwn-demo__code code > span { transition: background 0.3s, box-shadow 0.3s; }
+.hwn-demo__code code > span.hwn-live {
+  background: var(--md-accent-fg-color--transparent);
+  box-shadow: inset 3px 0 0 var(--rx-primary);
+}
+.hwn-term {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.6rem;
+  background: #120f26;
+  box-shadow: 0 10px 30px -12px rgba(23, 23, 43, 0.5);
+  overflow: hidden;
+}
+.hwn-term__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  background: #1d1842;
+  font: 0.62rem var(--md-code-font-family);
+  color: #8a84b8;
+}
+.hwn-term__bar i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #3a3370; }
+.hwn-term__bar i:first-child { background: var(--rx-red); }
+.hwn-term__bar span { margin-left: 0.4rem; }
+.hwn-term.is-running .hwn-term__bar i:nth-child(3) { background: var(--rx-green); animation: hwn-blink 1s steps(1) infinite; }
+@keyframes hwn-blink { 50% { opacity: 0.2; } }
+.md-typeset .hwn-term__body {
+  flex: 1;
+  min-height: 8rem;
+}
+.md-typeset .hwn-term__body code {
+  display: block;
+  height: 100%;
+  padding: 0.8rem 1rem;
+  background: transparent;
+  color: #d9d4ff;
+  font-size: 0.68rem;
+  white-space: pre-wrap;
+}
+.md-typeset .hwn-term__body .hwn-ok { color: var(--rx-green); }
+.md-typeset .hwn-term__body code::after {
+  content: "▋";
+  color: var(--rx-lavender);
+  animation: hwn-blink 1s steps(1) infinite;
+}
+
+.md-typeset .hwn-aside,
+.md-typeset .hwn-status {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+}
+.md-typeset .hwn-aside { text-align: center; }
+.md-typeset .hwn-status { margin-top: 2rem; text-align: center; }
+
+/* Cards: short, and they lift under the pointer. */
+.md-typeset .hwn-cards > ul > li {
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.md-typeset .hwn-cards > ul > li:hover {
+  transform: translateY(-4px);
+  border-color: var(--rx-lavender);
+  box-shadow: 0 12px 28px -14px rgba(109, 88, 240, 0.55);
+}
+.md-typeset .hwn-cards > ul > li:hover img.hwn-icon { transform: rotate(-6deg) scale(1.1); }
+.md-typeset .hwn-cards img.hwn-icon { transition: transform 0.3s; }
+.md-typeset .hwn-cards p { margin: 0.3rem 0; }
+
+/* Fade and rise into view (home.js adds .hwn-will-reveal, then .is-in). */
+.hwn-will-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: calc(var(--hwn-i, 0) * 70ms);
+}
+.hwn-will-reveal.is-in { opacity: 1; transform: none; }
+.md-typeset .hwn-cards > ul > li.hwn-will-reveal.is-in:hover { transform: translateY(-4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hwn-hero img,
+  .hwn-flow__wire::after,
+  .hwn-term__body code::after { animation: none; }
+  .hwn-rotator span { animation: none; }
+  .hwn-rotator span:first-child { opacity: 1; transform: none; }
+}

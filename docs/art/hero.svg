@@ -71,7 +71,8 @@
   <path transform="matrix(1 -.5 0 1 498 64)" d="M8 18 h46" stroke="#8b77ff" stroke-width="3" stroke-linecap="round"/>
   <path transform="matrix(1 -.5 0 1 498 64)" d="M8 26 h22" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"/>
   <path transform="matrix(1 -.5 0 1 498 64)" d="M8 34 h38" stroke="#8b77ff" stroke-width="3" stroke-linecap="round"/>
-  <text transform="matrix(1 -.5 0 1 498 64)" x="8" y="46" font-family="JetBrains Mono,ui-monospace,Menlo,Consolas,monospace" font-size="9" font-weight="700" fill="#6d58f0">=&gt; _</text>
+  <text transform="matrix(1 -.5 0 1 498 64)" x="8" y="46" font-family="JetBrains Mono,ui-monospace,Menlo,Consolas,monospace" font-size="9" font-weight="700" fill="#6d58f0">=&gt;</text>
+  <rect class="hwn-cursor" transform="matrix(1 -.5 0 1 498 64)" x="24" y="39" width="5" height="8" rx="1" fill="#6d58f0"/>
   <path d="M212.5 132.2 C232.5 68.2 321 11 351 71" fill="none" stroke="#ff4d6d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="212.5" cy="132.2" r="2.4" fill="#ff4d6d"/>
   <circle cx="351" cy="71" r="2.4" fill="#ff4d6d"/>
@@ -84,4 +85,19 @@
   <path d="M182.5 147.2 C202.5 98.2 300 36.5 330 81.5" fill="none" stroke="#6d58f0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="182.5" cy="147.2" r="2.4" fill="#6d58f0"/>
   <circle cx="330" cy="81.5" r="2.4" fill="#6d58f0"/>
+  <style>
+    .hwn-bit { fill: #fff; stroke: #6d58f0; stroke-width: 1.6; offset-distance: 0%; opacity: 0;
+      animation: hwn-flow 2.4s cubic-bezier(.45,0,.55,1) infinite; }
+    .hwn-bit--usb { fill: #2ee6a8; stroke: #fff; animation-duration: 1.2s; animation-delay: 1.2s; }
+    @keyframes hwn-flow { 0% { offset-distance: 0%; opacity: 0 } 12% { opacity: 1 }
+      88% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+    .hwn-cursor { animation: hwn-blink 1s steps(1) infinite; }
+    @keyframes hwn-blink { 50% { opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { .hwn-bit { display: none } .hwn-cursor { animation: none } }
+  </style>
+  <circle class="hwn-bit" style="offset-path:path('M212.5 132.2 C232.5 68.2 321 11 351 71');animation-delay:0.00s" r="3.2"/>
+  <circle class="hwn-bit" style="offset-path:path('M202.5 137.2 C222.5 78.2 314 19.5 344 74.5');animation-delay:0.35s" r="3.2"/>
+  <circle class="hwn-bit" style="offset-path:path('M192.5 142.2 C212.5 88.2 307 28 337 78');animation-delay:0.70s" r="3.2"/>
+  <circle class="hwn-bit" style="offset-path:path('M182.5 147.2 C202.5 98.2 300 36.5 330 81.5');animation-delay:1.05s" r="3.2"/>
+  <circle class="hwn-bit hwn-bit--usb" style="offset-path:path('M424 129 C454 147 476 149 526 143')" r="3.6"/>
 </svg>
