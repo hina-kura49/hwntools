@@ -62,6 +62,43 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll(".hwn-stage").forEach(function (el) { io.observe(el); });
+    links.forEach(function (a) { a.addEventListener("click", glide); });
+  }
+
+  // Clicking a step glides to it instead of jumping.
+  var gliding = 0;
+  function glide(ev) {
+    var target = document.getElementById(this.hash.slice(1));
+    if (!target) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    document.querySelectorAll(".hwn-stages__nav a").forEach(function (a) {
+      a.classList.toggle("is-active", a === ev.currentTarget);
+    });
+    history.replaceState(null, "", this.hash);
+    var header = document.querySelector(".md-header");
+    var offset = (header ? header.offsetHeight : 0) + 24;
+    var from = window.scrollY;
+    var to = target.getBoundingClientRect().top + from - offset;
+    if (reduce.matches) { window.scrollTo(0, to); return; }
+    var dist = to - from;
+    var ms = Math.min(1100, 500 + Math.abs(dist) * 0.25);
+    var start = performance.now();
+    var id = ++gliding;
+    // ease-in-out: starts softly, settles softly
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function frame(now) {
+      if (id !== gliding) return;
+      var t = Math.min(1, (now - start) / ms);
+      window.scrollTo(0, from + dist * ease(t));
+      if (t < 1) requestAnimationFrame(frame);
+      else {
+        target.classList.remove("hwn-arrived");
+        void target.offsetWidth;
+        target.classList.add("hwn-arrived");
+      }
+    }
+    requestAnimationFrame(frame);
   }
 
   function init() {

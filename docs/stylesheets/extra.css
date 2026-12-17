@@ -462,3 +462,13 @@
 .hwn-code .md-clipboard { display: none; }
 .md-typeset .hwn-code > code { white-space: pre; overflow-x: auto; }
 .md-typeset .hwn-replaces s { white-space: nowrap; display: inline-block; }
+
+/* A soft glow on the step you jumped to. */
+.hwn-stage.hwn-arrived { animation: hwn-arrive 1.6s var(--hwn-ease); }
+@keyframes hwn-arrive {
+  0% { box-shadow: 0 0 0 1px var(--hwn-line), var(--hwn-shadow); }
+  25% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c1) 60%, transparent), 0 0 40px -8px color-mix(in srgb, var(--c1) 55%, transparent), var(--hwn-shadow); }
+  100% { box-shadow: 0 0 0 1px var(--hwn-line), var(--hwn-shadow); }
+}
+.md-typeset .hwn-stages__nav a:hover { color: var(--hwn-ink); }
+@media (prefers-reduced-motion: reduce) { .hwn-stage.hwn-arrived { animation: none; } }
