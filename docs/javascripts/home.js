@@ -51,11 +51,27 @@
 
   var current = null;
 
+  // The step list on the left follows the step in the middle of the screen.
+  function followSteps() {
+    var links = document.querySelectorAll(".hwn-stages__nav a");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll(".hwn-stage").forEach(function (el) { io.observe(el); });
+  }
+
   function init() {
     if (current) current.alive = false;
     var run = (current = { alive: true });
-    var items = document.querySelectorAll(".hwn-in, .md-typeset h2, .hwn-cards a");
-    if (!items.length) return;
+    if (!document.querySelector(".hwn-hero")) return;
+    followSteps();
+    document.querySelectorAll(".hwn-bars, .hwn-ways").forEach(function (box) {
+      Array.prototype.forEach.call(box.children, function (el, k) { el.style.setProperty("--hwn-k", k); });
+    });
     if (reduce.matches || !("IntersectionObserver" in window)) return;
     var n = 0;
     var io = new IntersectionObserver(function (entries) {
@@ -65,11 +81,10 @@
         requestAnimationFrame(function () { e.target.classList.add("is-in"); });
         if (e.target.classList.contains("hwn-demo")) play(e.target, run);
       });
-    }, { threshold: 0.15 });
-    items.forEach(function (el) {
-      if (!document.querySelector(".hwn-hero")) return;
+    }, { threshold: 0.2 });
+    document.querySelectorAll(".hwn-in, .hwn-stage").forEach(function (el) {
       el.classList.add("hwn-will-in");
-      el.style.setProperty("--hwn-i", el.closest(".hwn-hero, .hwn-cards") ? n++ % 6 : 0);
+      el.style.setProperty("--hwn-i", el.closest(".hwn-hero") ? n++ : 0);
       io.observe(el);
     });
   }

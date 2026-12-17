@@ -29,7 +29,7 @@ theme:
   logo: art/pcb.svg
   favicon: art/pcb.svg
   font:
-    text: Noto Sans JP
+    text: Inter Tight
     code: JetBrains Mono
   palette:
     - media: "(prefers-color-scheme)"
