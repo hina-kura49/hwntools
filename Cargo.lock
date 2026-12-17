@@ -103,7 +103,7 @@ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
 name = "baudhound"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -149,7 +149,7 @@ dependencies = [
 
 [[package]]
 name = "bootlint"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -500,7 +500,7 @@ dependencies = [
 
 [[package]]
 name = "fwsift"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -834,7 +834,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "mcpwarden"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "clap",
  "regex",

@@ -1,6 +1,6 @@
 [package]
 name = "bootlint"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Boot-chain security auditor for embedded Linux: U-Boot environment, FIT images, device trees and kernel config"
