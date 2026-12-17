@@ -26,8 +26,8 @@ theme:
   name: material
   custom_dir: docs/.overrides
   language: en
-  logo: art/pcb.svg
-  favicon: art/pcb.svg
+  logo: art/hwn-mark.svg
+  favicon: art/hwn-mark.svg
   font:
     text: Inter Tight
     code: JetBrains Mono

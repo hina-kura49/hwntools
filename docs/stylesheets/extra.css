@@ -877,3 +877,13 @@
 ::view-transition-old(hwn-theme), ::view-transition-new(hwn-theme) { animation-duration: 0.5s; animation-timing-function: var(--hwn-ease); }
 ::view-transition-group(hwn-knob), ::view-transition-group(hwn-theme) { z-index: 10; }
 /* Pages without the header switch (none today) keep working: names only exist on it. */
+
+/* Logo: the RX/TX mark next to "hwntools" set in one weight. */
+.md-header__button.md-logo { padding: 0.4rem; margin-right: 0.1rem; }
+.md-header__button.md-logo img, .md-nav__button.md-logo img { height: 1.35rem; width: 1.35rem; filter: none; transition: transform 0.4s var(--hwn-spring); }
+.md-header__button.md-logo:hover img { transform: rotate(-8deg) scale(1.06); }
+.md-header__button.md-logo:active img { transform: scale(0.94); transition-duration: 100ms; }
+.md-header__title { font-weight: 500; letter-spacing: -0.03em; margin-left: 0.2rem; }
+[data-md-color-scheme="default"] .md-header__title { color: var(--hwn-ink); }
+.md-header__title { margin-left: 0.15rem !important; }
+[data-md-color-scheme="slate"] .md-header { border-top-color: rgba(255, 255, 255, 0.06); }
