@@ -227,7 +227,7 @@ def _jffs2_node(data: bytes, off: int) -> int | None:
         return None
     if (zlib.crc32(hdr[:8], 0xFFFFFFFF) ^ 0xFFFFFFFF) & 0xFFFFFFFF != hdr_crc:
         return None
-    return (totlen + 3) & ~3
+    return int((totlen + 3) & ~3)
 
 
 def _jffs2(data: bytes, off: int) -> tuple[str, int | None, dict[str, object]] | None:
