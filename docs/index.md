@@ -52,6 +52,40 @@ SF: 16777216 bytes @ 0x0 Read: OK
 <p class="hwn-aside">No board yet? The same calls run against the
 <a href="getting-started/simulator/">built-in simulator</a>.</p>
 
+<div class="hwn-section hwn-section--vs" markdown="0">
+<div class="hwn-stages__head hwn-in">
+<p class="hwn-big">Same feel as pwntools.<br><span>Built for the board, not the binary.</span></p>
+<p class="hwn-stages__sub">If you have written a pwntools exploit, you already know the tubes, the logging and the packing helpers. hwntools points them at hardware.</p>
+</div>
+<div class="hwn-vs hwn-in">
+<div class="hwn-vs__col">
+<p class="hwn-vs__name">pwntools</p>
+<pre class="hwn-code"><code><em>from</em> pwn <em>import</em> *
+
+io = remote(<u>"ctf.example"</u>, <em>1337</em>)
+io.<mark>recvuntil</mark>(<u>b"> "</u>)
+io.<mark>sendline</mark>(cyclic(<em>64</em>))</code></pre>
+</div>
+<div class="hwn-vs__col hwn-vs__col--us">
+<p class="hwn-vs__name">hwntools</p>
+<pre class="hwn-code"><code><em>from</em> hwntools <em>import</em> *
+
+io = serial(<u>"/dev/ttyUSB0"</u>, <em>115200</em>)
+io.<mark>recvuntil</mark>(<u>b"login: "</u>)
+io.<mark>sendline</mark>(<u>b"root"</u>)</code></pre>
+</div>
+</div>
+<div class="hwn-table hwn-in" role="table" aria-label="pwntools and hwntools compared">
+<div class="hwn-table__row hwn-table__row--head" role="row"><span role="columnheader"></span><span role="columnheader">pwntools</span><span role="columnheader">hwntools</span></div>
+<div class="hwn-table__row" role="row"><span role="rowheader">Target</span><span role="cell">A program or a network service</span><span role="cell">A device on your desk</span></div>
+<div class="hwn-table__row" role="row"><span role="rowheader">Way in</span><span role="cell">Process, TCP, SSH</span><span role="cell">UART, ser2net, JTAG / SWD, an SPI clip</span></div>
+<div class="hwn-table__row" role="row"><span role="rowheader">The work</span><span role="cell">ROP, shellcode, ELF, gdb</span><span role="cell">U-Boot, shells over UART, flash dumps, firmware triage</span></div>
+<div class="hwn-table__row" role="row"><span role="rowheader">Practice on</span><span role="cell">CTF challenges</span><span role="cell">The built-in simulator and <code>hwn learn</code></span></div>
+<div class="hwn-table__row hwn-table__row--same" role="row"><span role="rowheader">The same</span><span role="cell" class="hwn-span2"><code>recvuntil</code> <code>sendline</code> <code>interactive</code> <code>log.progress</code> <code>p32</code> <code>flat</code> <code>cyclic</code> <code>xor</code> <code>hexdump</code></span></div>
+</div>
+<p class="hwn-aside">hwntools does not depend on pwntools. Install both when the firmware hands you a binary to exploit.</p>
+</div>
+
 <div class="hwn-stages" markdown="0">
 <div class="hwn-stages__head hwn-in">
 <p class="hwn-big">The whole first day.<br><span>One Python file.</span></p>
@@ -159,15 +193,66 @@ Flashrom().read(<u>"flash.bin"</u>)</code></pre>
 </div>
 </div>
 
-## Install
+<div class="hwn-section" markdown="0">
+<div class="hwn-stages__head hwn-in">
+<p class="hwn-big">Install in one line.<br><span>Script the board today.</span></p>
+<p class="hwn-stages__sub">A pure-Python core with the Reflex Rust tools prebuilt in the wheel. Nothing to compile, nothing else to set up.</p>
+</div>
+<div class="hwn-install hwn-in">
+<div class="hwn-install__main">
+<div class="hwn-tabs" role="tablist" aria-label="Installer">
+<button role="tab" aria-selected="true" data-tab="pip">pip</button>
+<button role="tab" aria-selected="false" data-tab="uv">uv</button>
+<button role="tab" aria-selected="false" data-tab="pipx">pipx</button>
+<i class="hwn-tabs__ink"></i>
+</div>
+<div class="hwn-cmds" data-panel="pip">
+<div class="hwn-cmd"><code><i>$</i> pip install hwntools</code><button class="hwn-copy" aria-label="Copy">Copy</button></div>
+<div class="hwn-cmd"><code><i>$</i> pip install "hwntools[serial]"</code><button class="hwn-copy" aria-label="Copy">Copy</button><small>+ pyserial, for real serial ports</small></div>
+</div>
+<div class="hwn-cmds" data-panel="uv" hidden>
+<div class="hwn-cmd"><code><i>$</i> uv pip install hwntools</code><button class="hwn-copy" aria-label="Copy">Copy</button></div>
+<div class="hwn-cmd"><code><i>$</i> uv pip install "hwntools[serial]"</code><button class="hwn-copy" aria-label="Copy">Copy</button><small>+ pyserial, for real serial ports</small></div>
+</div>
+<div class="hwn-cmds" data-panel="pipx" hidden>
+<div class="hwn-cmd"><code><i>$</i> pipx install "hwntools[serial]"</code><button class="hwn-copy" aria-label="Copy">Copy</button><small>just the <code>hwn</code> command, in its own environment</small></div>
+</div>
+</div>
+<div class="hwn-install__side">
+<ul class="hwn-facts">
+<li><b>Python 3.10+</b><span>on Linux, macOS and Windows, tested on all three</span></li>
+<li><b>No third-party Python dependencies</b><span>in the core; pyserial only for real ports</span></li>
+<li><b>Rust tools included</b><span>fwsift, bootlint, baudhound and mcpwarden, prebuilt</span></li>
+</ul>
+<p class="hwn-side__note">Used when present: <span class="hwn-tag">flashrom</span><span class="hwn-tag">OpenOCD</span><span class="hwn-tag">unblob</span><span class="hwn-tag">binwalk</span> <a class="hwn-more" href="getting-started/installation/">Installation <span>→</span></a></p>
+</div>
+</div>
+</div>
 
-```console
-pip install hwntools            # core + the Reflex Rust tools (prebuilt, no Rust needed)
-pip install "hwntools[serial]"  # + pyserial for real serial ports
-```
-
-Python 3.10 or newer. The core has zero third-party dependencies. See
-[Installation](getting-started/installation.md) for the optional external programs.
+<div class="hwn-section" markdown="0">
+<div class="hwn-stages__head hwn-in">
+<p class="hwn-big">Built in the open.<br><span>Bring your board.</span></p>
+<p class="hwn-stages__sub">MIT licensed. Questions, new boards and fixes are all welcome, and the simulator means you can help without hardware.</p>
+</div>
+<div class="hwn-community">
+<a class="hwn-card hwn-in hwn-card--1" href="https://github.com/reflex-hs/hwntools/discussions">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9h0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg>
+<b>Discussions</b><span>Ask a question, share a board, show what you found.</span><em>Join →</em></a>
+<a class="hwn-card hwn-in hwn-card--2" href="https://github.com/reflex-hs/hwntools/labels/good%20first%20issue">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+<b>Good first issues</b><span>Small, scoped tasks for a first pull request.</span><em>Pick one →</em></a>
+<a class="hwn-card hwn-in hwn-card--3" href="contributing/">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+<b>Contributing</b><span>Set up, run the tests against the simulator, open a PR.</span><em>Read the guide →</em></a>
+<a class="hwn-card hwn-in hwn-card--4" href="https://github.com/reflex-hs/hwntools/security/advisories/new">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+<b>Report a vulnerability</b><span>Privately, through GitHub's advisory form.</span><em>Report →</em></a>
+</div>
+<div class="hwn-band hwn-in">
+<p><b>hwntools is built by Reflex Hardware Security.</b> Hardware security assessments for robots, drones, edge AI and IoT devices.</p>
+<p class="hwn-band__links"><a class="md-button md-button--primary" href="https://github.com/reflex-hs/hwntools">Star on GitHub</a><a class="hwn-more" href="https://reflex-hs.jp">reflex-hs.jp <span>→</span></a></p>
+</div>
+</div>
 
 <p class="hwn-aside">For devices you own or may assess. Flash writes can brick hardware.
 <a href="safety/">Safety and legal</a></p>

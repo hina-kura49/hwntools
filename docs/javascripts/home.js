@@ -101,11 +101,80 @@
     requestAnimationFrame(frame);
   }
 
+  // Installer tabs with a sliding highlight, and copy buttons that confirm.
+  function wireInstall() {
+    var tabs = document.querySelector(".hwn-tabs");
+    if (tabs) {
+      var ink = tabs.querySelector(".hwn-tabs__ink");
+      var place = function (btn) {
+        ink.style.setProperty("--x", btn.offsetLeft + "px");
+        ink.style.setProperty("--w", btn.offsetWidth + "px");
+      };
+      var buttons = tabs.querySelectorAll("button");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          buttons.forEach(function (b) { b.setAttribute("aria-selected", String(b === btn)); });
+          document.querySelectorAll(".hwn-cmds").forEach(function (p) { p.hidden = p.dataset.panel !== btn.dataset.tab; });
+          place(btn);
+        });
+      });
+      place(tabs.querySelector('[aria-selected="true"]'));
+      if (document.fonts) document.fonts.ready.then(function () { place(tabs.querySelector('[aria-selected="true"]')); });
+    }
+    document.querySelectorAll(".hwn-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.parentNode.querySelector("code").textContent.replace(/^\$\s*/, "");
+        var done = function () {
+          btn.textContent = "Copied";
+          btn.classList.add("is-done");
+          setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("is-done"); }, 1600);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done);
+        else done();
+      });
+    });
+  }
+
+  // Day / night switch in the header. It drives Material's own palette inputs, so the choice is
+  // stored and restored exactly as before; Material's three-state button is hidden.
+  function wireThemeSwitch() {
+    var form = document.querySelector('[data-md-component="palette"]');
+    if (!form || form.parentNode.querySelector(".hwn-theme")) return;
+    var light = form.querySelector('input[data-md-color-scheme="default"][data-md-color-media*="light"]');
+    var dark = form.querySelector('input[data-md-color-scheme="slate"]');
+    if (!light || !dark) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hwn-theme";
+    btn.setAttribute("role", "switch");
+    btn.innerHTML =
+      '<span class="hwn-theme__sky"><i class="hwn-theme__cloud"></i><i class="hwn-theme__cloud hwn-theme__cloud--2"></i>' +
+      '<i class="hwn-theme__stars"></i></span><span class="hwn-theme__knob"><i></i></span>';
+    form.classList.add("hwn-palette-hidden");
+    form.parentNode.insertBefore(btn, form.nextSibling);
+    function sync() {
+      var night = document.body.getAttribute("data-md-color-scheme") === "slate";
+      btn.setAttribute("aria-checked", String(night));
+      btn.setAttribute("aria-label", night ? "Switch to day mode" : "Switch to night mode");
+      btn.title = btn.getAttribute("aria-label");
+    }
+    btn.addEventListener("click", function () {
+      var input = document.body.getAttribute("data-md-color-scheme") === "slate" ? light : dark;
+      input.checked = true;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      setTimeout(sync, 0);
+    });
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
+    sync();
+  }
+
   function init() {
+    wireThemeSwitch();
     if (current) current.alive = false;
     var run = (current = { alive: true });
     if (!document.querySelector(".hwn-hero")) return;
     followSteps();
+    wireInstall();
     document.querySelectorAll(".hwn-bars, .hwn-ways").forEach(function (box) {
       Array.prototype.forEach.call(box.children, function (el, k) { el.style.setProperty("--hwn-k", k); });
     });
