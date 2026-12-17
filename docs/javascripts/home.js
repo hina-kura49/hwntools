@@ -81,22 +81,36 @@
     var from = window.scrollY;
     var to = target.getBoundingClientRect().top + from - offset;
     if (reduce.matches) { window.scrollTo(0, to); return; }
+    // A critically damped spring (no overshoot) whose response grows a little with distance.
+    // Any wheel, touch or key input stops it where it is, so the page never fights the user.
     var dist = to - from;
-    var ms = Math.min(1100, 500 + Math.abs(dist) * 0.25);
+    var response = Math.min(0.75, 0.4 + Math.abs(dist) / 8000);
+    var w = (2 * Math.PI) / response;
     var start = performance.now();
     var id = ++gliding;
-    // ease-in-out: starts softly, settles softly
-    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    var stop = function () { gliding++; off(); };
+    var off = function () {
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (t) { window.removeEventListener(t, stop, true); });
+    };
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (t) { window.addEventListener(t, stop, { capture: true, passive: true }); });
     function frame(now) {
       if (id !== gliding) return;
-      var t = Math.min(1, (now - start) / ms);
-      window.scrollTo(0, from + dist * ease(t));
-      if (t < 1) requestAnimationFrame(frame);
-      else {
+      var t = (now - start) / 1000;
+      var x = 1 - (1 + w * t) * Math.exp(-w * t);
+      if (Math.abs(1 - x) * Math.abs(dist) < 0.5) {
+        window.scrollTo(0, to);
+        off();
         target.classList.remove("hwn-arrived");
         void target.offsetWidth;
         target.classList.add("hwn-arrived");
+        return;
       }
+      // Re-aim at the step's live position: content above it may still be settling.
+      var liveTo = target.getBoundingClientRect().top + window.scrollY - offset;
+      dist = liveTo - from;
+      to = liveTo;
+      window.scrollTo(0, from + dist * x);
+      requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
@@ -171,16 +185,18 @@
         sync();
       };
       if (!document.startViewTransition || reduce.matches) { flip(); return; }
-      // The new colours spread out in a circle from the switch.
+      // The new colours spread out in a circle from the switch. The switch and its knob are
+      // named view-transition parts, so the browser animates them on the compositor instead of
+      // freezing them inside the page snapshot (which is what made the knob stutter).
       var r = btn.getBoundingClientRect();
       var x = r.left + r.width / 2, y = r.top + r.height / 2;
-      var root = document.documentElement.style;
-      root.setProperty("--hwn-x", x + "px");
-      root.setProperty("--hwn-y", y + "px");
-      root.setProperty("--hwn-r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
-      // Let the knob start moving first, then reveal the page.
-      btn.setAttribute("aria-checked", String(input === dark));
-      setTimeout(function () { document.startViewTransition(flip); }, 120);
+      var html = document.documentElement;
+      html.style.setProperty("--hwn-x", x + "px");
+      html.style.setProperty("--hwn-y", y + "px");
+      html.style.setProperty("--hwn-r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+      html.classList.add("hwn-vt");
+      var vt = document.startViewTransition(flip);
+      vt.finished.finally(function () { html.classList.remove("hwn-vt"); });
     });
     new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
     sync();
