@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 
 - Prebuilt binaries on PyPI: `pip install bootlint` (or `pipx install bootlint`)

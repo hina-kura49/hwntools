@@ -1,6 +1,6 @@
 [package]
 name = "fwsift"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Offline quick-check scanner for extracted embedded/IoT firmware: credentials, keys, debug services, insecure updates, SBOM, ELF hardening"
 license = "MIT OR Apache-2.0"

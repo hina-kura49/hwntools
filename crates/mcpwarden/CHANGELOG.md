@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Security
 
 - Reports no longer print credentials. Finding messages, evidence and `mcpwarden list` pass
