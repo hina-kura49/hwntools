@@ -49,7 +49,7 @@ Hardening against hostile firmware content (the scanned tree is untrusted):
 - JSON output has a `notes` array; SARIF lists the notes as
   `invocations[0].toolExecutionNotifications`.
 
-## [0.1.0] - 2026-12-03
+## 0.1.0 - 2026-12-03
 
 ### Added
 
@@ -80,4 +80,3 @@ Hardening against hostile firmware content (the scanned tree is untrusted):
 
 [Unreleased]: https://github.com/hina-kura49/hwntools/compare/fwsift-v0.2.0...HEAD
 [0.2.0]: https://github.com/hina-kura49/hwntools/releases/tag/fwsift-v0.2.0
-[0.1.0]: https://github.com/hina-kura49/fwsift/releases/tag/v0.1.0
