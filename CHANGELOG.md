@@ -126,7 +126,7 @@ connected devices as hostile input.
   repositories will be archived.
 - The "tool not installed" message says whether the tool should have come with hwntools on this
   platform, and points `cargo install` at this repository
-  (`cargo install --git https://github.com/reflex-hs/hwntools fwsift`).
+  (`cargo install --git https://github.com/hina-kura49/hwntools fwsift`).
 - `hexdump()` builds its hex and ASCII columns with `bytes.hex(" ")` and a
   translate table instead of per-byte f-strings, so large dumps format much
   faster (about 6.8x on 1 MiB). Output is unchanged. Thanks to @haseemajaz (#13).
@@ -229,7 +229,7 @@ connected devices as hostile input.
 - Informational messages such as "U-Boot env found at 0x1000" are printed as `info:` and moved
   from `warnings` to `notes`; `warning:` is kept for real problems.
 - The "tool not found" message for fwsift, bootlint, baudhound and mcpwarden suggests
-  `cargo install --git https://github.com/reflex-hs/<tool>`, which works today (the tools are
+  `cargo install --git https://github.com/hina-kura49/<tool>`, which works today (the tools are
   not on crates.io yet).
 
 ## [0.2.0] - 2026-12-03

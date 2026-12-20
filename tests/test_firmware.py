@@ -717,11 +717,11 @@ def test_analyze_without_tools_still_unpacks(
     res = fw.analyze(_image(tmp_path), tmp_path / "out", backend="python")
     assert res.findings == []
     assert any(
-        "cargo install --git https://github.com/reflex-hs/hwntools fwsift" in w
+        "cargo install --git https://github.com/hina-kura49/hwntools fwsift" in w
         for w in res.warnings
     )
     assert any(
-        "cargo install --git https://github.com/reflex-hs/hwntools bootlint" in w
+        "cargo install --git https://github.com/hina-kura49/hwntools bootlint" in w
         for w in res.warnings
     )
     assert "Findings: not scanned" in res.report()

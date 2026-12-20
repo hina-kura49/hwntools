@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- SARIF `informationUri` now points at `crates/fwsift` in the hwntools repository
+  (`https://github.com/hina-kura49/hwntools/tree/main/crates/fwsift`).
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
@@ -73,6 +78,6 @@ Hardening against hostile firmware content (the scanned tree is untrusted):
 - Output formats: human report, JSON, SARIF 2.1.0, CycloneDX 1.5 SBOM;
   `--fail-on` exit codes.
 
-[Unreleased]: https://github.com/reflex-hs/hwntools/compare/fwsift-v0.2.0...HEAD
-[0.2.0]: https://github.com/reflex-hs/hwntools/releases/tag/fwsift-v0.2.0
-[0.1.0]: https://github.com/reflex-hs/fwsift/releases/tag/v0.1.0
+[Unreleased]: https://github.com/hina-kura49/hwntools/compare/fwsift-v0.2.0...HEAD
+[0.2.0]: https://github.com/hina-kura49/hwntools/releases/tag/fwsift-v0.2.0
+[0.1.0]: https://github.com/hina-kura49/fwsift/releases/tag/v0.1.0

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-label="A circuit board wired through a UART adapter to a laptop">
   <title>A circuit board wired through a UART adapter to a laptop</title>
-  <!-- Reflex Design (https://github.com/reflex-hs/reflex-design) by Reflex Hardware Security, CC BY 4.0 -->
+  <!-- hwn-design (https://github.com/hina-kura49/hwn-design) by hina-kura49, CC BY 4.0 -->
   <defs><linearGradient id="rx-board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ece7ff"/><stop offset="1" stop-color="#cfc5fa"/></linearGradient><linearGradient id="rx-chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d4ad8"/><stop offset="1" stop-color="#4433b8"/></linearGradient><linearGradient id="rx-lav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efebff"/><stop offset="1" stop-color="#c7bcf8"/></linearGradient><linearGradient id="rx-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f3ff"/><stop offset="1" stop-color="#d8d0fb"/></linearGradient><linearGradient id="rx-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efecff"/></linearGradient></defs>
   <ellipse cx="370" cy="190" rx="300" ry="24" fill="#6d58f0" opacity=".06"/>
   <path d="M246 140 L166 180 L166 186 L246 146Z" fill="#b3a6f2" stroke="#b3a6f2" stroke-width="1.6" stroke-linejoin="round"/>

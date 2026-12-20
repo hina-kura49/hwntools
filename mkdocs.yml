@@ -2,15 +2,15 @@ site_name: hwntools
 site_description: >-
   pwntools for hardware: a Python scripting toolkit for authorized hardware security
   assessments (UART, U-Boot, Linux shells, JTAG/OpenOCD, SPI flash, firmware triage).
-site_url: https://hwntools.reflex-hs.jp/
-site_author: Reflex Hardware Security
-repo_url: https://github.com/reflex-hs/hwntools
-repo_name: reflex-hs/hwntools
+site_url: https://hina-kura49.github.io/hwntools/
+site_author: hina-kura49
+repo_url: https://github.com/hina-kura49/hwntools
+repo_name: hina-kura49/hwntools
 edit_uri: edit/main/docs/
 copyright: >-
-  Code: MIT, Copyright &copy; 2026 Reflex Hardware Security.
-  Illustrations: <a href="https://github.com/reflex-hs/reflex-design">Reflex Design</a>
-  by Reflex Hardware Security,
+  Code: MIT, Copyright &copy; 2026 hina-kura49.
+  Illustrations: <a href="https://github.com/hina-kura49/hwn-design">hwn-design</a>
+  by hina-kura49,
   <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 
 # The site sources live in docs/ next to docs/art and docs/assets, which the README
@@ -78,14 +78,11 @@ extra_javascript:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/reflex-hs/hwntools
+      link: https://github.com/hina-kura49/hwntools
       name: hwntools on GitHub
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/hwntools/
       name: hwntools on PyPI
-    - icon: material/web
-      link: https://reflex-hs.jp
-      name: Reflex Hardware Security
 
 hooks:
   - docs/.hooks/hwn_help.py
@@ -184,7 +181,7 @@ nav:
       - OpenOCD: reference/openocd.md
       - SPI flash: reference/spiflash.md
       - Firmware: reference/firmware.md
-      - Reflex tools: reference/tools.md
+      - Rust tools: reference/tools.md
       - Simulator: reference/sim.md
       - Utilities: reference/util.md
       - Context and logging: reference/context.md

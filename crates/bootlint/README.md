@@ -33,16 +33,16 @@ needed:
 pipx install bootlint        # or: uv tool install bootlint, or pip install bootlint
 ```
 
-[hwntools](https://github.com/reflex-hs/hwntools) installs it together with the other
-Reflex tools: `pip install hwntools`. The source lives in the hwntools repository under
-[`crates/bootlint`](https://github.com/reflex-hs/hwntools/tree/main/crates/bootlint); report issues
-at <https://github.com/reflex-hs/hwntools/issues>.
+[hwntools](https://github.com/hina-kura49/hwntools) installs it together with the other
+Rust tools: `pip install hwntools`. The source lives in the hwntools repository under
+[`crates/bootlint`](https://github.com/hina-kura49/hwntools/tree/main/crates/bootlint); report issues
+at <https://github.com/hina-kura49/hwntools/issues>.
 
 To build from source with Cargo:
 
 ```sh
 # latest version from GitHub (works today)
-cargo install --locked --git https://github.com/reflex-hs/hwntools bootlint
+cargo install --locked --git https://github.com/hina-kura49/hwntools bootlint
 
 # from crates.io (once published)
 cargo install --locked bootlint
@@ -329,7 +329,7 @@ Licensed under either of
 - Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
 - MIT license ([LICENSE-MIT](LICENSE-MIT))
 
-at your option. Copyright (c) 2026 Reflex Hardware Security.
+at your option. Copyright (c) 2026 hina-kura49.
 
 Unless you explicitly state otherwise, any contribution intentionally
 submitted for inclusion in the work by you, as defined in the Apache-2.0

@@ -45,7 +45,7 @@ Only needed once per project (skip the parts that are already configured).
 
    | Field | Value |
    |---|---|
-   | Owner | `reflex-hs` |
+   | Owner | `hina-kura49` |
    | Repository name | `hwntools` |
    | Workflow name | `release.yml` |
    | Environment name | `pypi` |
@@ -100,7 +100,7 @@ If you add or drop a wheel platform, update the environment marker on the tool d
 
 One-time setup per tool (the tools used to be released from their own repositories): on PyPI,
 add a trusted publisher to the project (`fwsift`, `bootlint`, `baudhound`,
-`hwntools-mcpwarden`) with owner `reflex-hs`, repository `hwntools`, workflow
+`hwntools-mcpwarden`) with owner `hina-kura49`, repository `hwntools`, workflow
 `release-<tool>.yml` (for example `release-fwsift.yml`) and environment `pypi`. If the `pypi`
 environment is restricted to `v*` tags, also allow `*-v*`.
 

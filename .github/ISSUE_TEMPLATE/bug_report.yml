@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report a bug. **Security problems in hwntools itself must
-        not be reported here**, see [SECURITY.md](https://github.com/reflex-hs/hwntools/blob/main/SECURITY.md).
+        not be reported here**, see [SECURITY.md](https://github.com/hina-kura49/hwntools/blob/main/SECURITY.md).
         Please remove passwords, keys, serial numbers and customer names from any output.
   - type: dropdown
     id: component
@@ -84,7 +84,7 @@ body:
         - OpenOCD (JTAG/SWD)
         - SPI flash (flashrom)
         - firmware unpack / analyze
-        - Reflex tools (fwsift, bootlint, baudhound, mcpwarden)
+        - Rust tools (fwsift, bootlint, baudhound, mcpwarden)
         - simulator
         - hwn CLI
         - documentation

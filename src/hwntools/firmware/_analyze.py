@@ -1,4 +1,4 @@
-"""``analyze()``: unpack an image and run the Reflex audit tools on what was found."""
+"""``analyze()``: unpack an image and run the audit tools on what was found."""
 
 from __future__ import annotations
 

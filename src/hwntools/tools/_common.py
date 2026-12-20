@@ -1,4 +1,4 @@
-"""Shared plumbing for the external Reflex Rust tool wrappers."""
+"""Shared plumbing for the external Rust tool wrappers."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ Severity = Literal["info", "low", "medium", "high", "critical"]
 SEVERITIES: tuple[Severity, ...] = ("info", "low", "medium", "high", "critical")
 
 #: Where the tools' sources live (a Cargo workspace under ``crates/``).
-_REPO = "https://github.com/reflex-hs/hwntools"
+_REPO = "https://github.com/hina-kura49/hwntools"
 
 #: PyPI distributions that ship each tool as a prebuilt binary. They are dependencies of hwntools
 #: on the platforms listed in :data:`PREBUILT_PLATFORMS`.

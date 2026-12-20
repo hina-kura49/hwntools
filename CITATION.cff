@@ -7,12 +7,12 @@ abstract: >-
   unpacking and triage, with a built-in device simulator.
 type: software
 authors:
-  - name: "Reflex Hardware Security"
-    website: "https://reflex-hs.jp"
+  - name: "hina-kura49"
+    website: "https://github.com/hina-kura49"
 version: 0.4.0
 license: MIT
-repository-code: "https://github.com/reflex-hs/hwntools"
-url: "https://hwntools.reflex-hs.jp"
+repository-code: "https://github.com/hina-kura49/hwntools"
+url: "https://hina-kura49.github.io/hwntools"
 keywords:
   - hardware security
   - embedded security

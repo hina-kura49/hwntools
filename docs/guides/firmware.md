@@ -2,7 +2,7 @@
 
 Once you have a flash image, `hwntools.firmware` takes it from bytes to findings: entropy and
 signature scans, carving, a one-call multi-backend `unpack()`, and `analyze()`, which runs the
-Reflex audit tools on everything it unpacked. The same is available as
+audit tools on everything it unpacked. The same is available as
 [`hwn fw analyze`](cli.md#hwn-fw-analyze).
 
 ```console
@@ -131,9 +131,9 @@ warning: cpio: skipped unsafe member: path traversal in member name '../cpio-esc
 
 `analyze()` unpacks the image and then runs:
 
-- [**fwsift**](https://github.com/reflex-hs/hwntools/tree/main/crates/fwsift) on every root filesystem: credentials, keys,
+- [**fwsift**](https://github.com/hina-kura49/hwntools/tree/main/crates/fwsift) on every root filesystem: credentials, keys,
   services started at boot, components (SBOM) and ELF hardening;
-- [**bootlint**](https://github.com/reflex-hs/hwntools/tree/main/crates/bootlint) on device trees and FIT images, U-Boot
+- [**bootlint**](https://github.com/hina-kura49/hwntools/tree/main/crates/bootlint) on device trees and FIT images, U-Boot
   environments and kernel configs.
 
 ```python
@@ -151,13 +151,13 @@ Severities are `info < low < medium < high < critical`.
 
 Both tools are separate programs that `pip install hwntools` installs as prebuilt binaries on
 Linux, macOS and Windows x86_64 (see
-[Installation](../getting-started/installation.md#the-reflex-rust-tools)). When one is missing,
+[Installation](../getting-started/installation.md#the-rust-tools)). When one is missing,
 `analyze()` still returns the unpack result, says what was not scanned instead of "none", and
 adds a warning, for example on a platform without prebuilt binaries:
 
 ```text
 Findings: not scanned (fwsift is not installed (1 rootfs skipped))
-warning: fwsift is not installed. hwntools installs it automatically only where prebuilt binaries exist (Linux x86_64/aarch64, macOS, Windows x86_64). Build it here with `pip install fwsift` or `pip install "hwntools[tools]"` (both need Rust), or with `cargo install --git https://github.com/reflex-hs/hwntools fwsift` (needs Rust: https://rustup.rs), or set HWNTOOLS_FWSIFT to its path.
+warning: fwsift is not installed. hwntools installs it automatically only where prebuilt binaries exist (Linux x86_64/aarch64, macOS, Windows x86_64). Build it here with `pip install fwsift` or `pip install "hwntools[tools]"` (both need Rust), or with `cargo install --git https://github.com/hina-kura49/hwntools fwsift` (needs Rust: https://rustup.rs), or set HWNTOOLS_FWSIFT to its path.
 ```
 
 The same happens when no root filesystem was found in the image (`Findings: not scanned (no
@@ -186,7 +186,7 @@ image was not scanned, so an image that was never looked at does not pass as cle
 
 ## The tools on their own
 
-[`hwntools.tools`](../reference/tools.md) wraps the four Reflex Rust CLIs directly. Each wrapper
+[`hwntools.tools`](../reference/tools.md) wraps the four Rust CLIs directly. Each wrapper
 runs the tool with `--json` and parses the result; "findings above threshold" exit codes are not
 errors, real failures raise `ToolError`, and timeouts come from `context.tool_timeout` (10
 minutes by default).
@@ -208,4 +208,4 @@ refuses to run without explicit inputs, so it never scans your own workstation's
 accident; pass `discover=True` if that is what you want.
 
 A complete script is in
-[`examples/firmware_triage.py`](https://github.com/reflex-hs/hwntools/blob/main/examples/firmware_triage.py).
+[`examples/firmware_triage.py`](https://github.com/hina-kura49/hwntools/blob/main/examples/firmware_triage.py).

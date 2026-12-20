@@ -112,7 +112,7 @@ Then continue on the same tube with [`LinuxShell`](linux-shell.md).
 
 ### Audit the environment
 
-`audit_env()` runs the external [`bootlint`](https://github.com/reflex-hs/hwntools/tree/main/crates/bootlint) tool on the
+`audit_env()` runs the external [`bootlint`](https://github.com/hina-kura49/hwntools/tree/main/crates/bootlint) tool on the
 environment (read with `printenv()` unless you pass a dict) and returns a report with
 normalised findings, for example an autoboot that can be stopped without a stop key, a kernel
 booted without signature verification, or `init` replaced with a shell:
@@ -124,7 +124,7 @@ for f in report.findings:
 ```
 
 bootlint comes with hwntools on most platforms; see
-[Installation](../getting-started/installation.md#the-reflex-rust-tools).
+[Installation](../getting-started/installation.md#the-rust-tools).
 
 ## Dump memory and flash
 
@@ -182,4 +182,4 @@ or from a terminal program, then run the dump against the waiting prompt. See th
 [CLI reference](cli.md#hwn-uboot-dump) for every option.
 
 A complete script is in
-[`examples/uboot_dump_flash.py`](https://github.com/reflex-hs/hwntools/blob/main/examples/uboot_dump_flash.py).
+[`examples/uboot_dump_flash.py`](https://github.com/hina-kura49/hwntools/blob/main/examples/uboot_dump_flash.py).

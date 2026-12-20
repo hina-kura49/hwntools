@@ -74,12 +74,12 @@ not have seen this from `printenv` alone.
 ## The full audit: `hwn fw analyze`
 
 Reading files by hand does not scale. `hwn fw analyze` unpacks the image and runs two
-Reflex audit tools on what it found: **fwsift** on root filesystems (passwords, keys,
+audit tools on what it found: **fwsift** on root filesystems (passwords, keys,
 services, old components) and **bootlint** on U-Boot environments, device trees and kernel
 configs. They are separate programs written in Rust that `pip install hwntools` installs as
 prebuilt binaries on Linux, macOS and Windows x86_64, so they are most likely there already
 (on other platforms, see
-[Installation](../getting-started/installation.md#the-reflex-rust-tools)).
+[Installation](../getting-started/installation.md#the-rust-tools)).
 
 ```console
 $ hwn fw analyze flash.bin --backend python -o report

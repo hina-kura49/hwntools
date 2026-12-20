@@ -1,7 +1,7 @@
 """Wrapper for ``fwsift``: static triage of an extracted rootfs or a raw firmware image.
 
-https://github.com/reflex-hs/hwntools/tree/main/crates/fwsift (installed with hwntools as
-``fwsift``, or ``cargo install --git https://github.com/reflex-hs/hwntools fwsift``)
+https://github.com/hina-kura49/hwntools/tree/main/crates/fwsift (installed with hwntools as
+``fwsift``, or ``cargo install --git https://github.com/hina-kura49/hwntools fwsift``)
 """
 
 from __future__ import annotations

@@ -81,4 +81,4 @@ It erases the affected sectors first unless you pass `erase=False`. Dump the ori
 before you program anything.
 
 A complete script is in
-[`examples/openocd_read_memory.py`](https://github.com/reflex-hs/hwntools/blob/main/examples/openocd_read_memory.py).
+[`examples/openocd_read_memory.py`](https://github.com/hina-kura49/hwntools/blob/main/examples/openocd_read_memory.py).

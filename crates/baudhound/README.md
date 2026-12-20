@@ -52,16 +52,16 @@ needed:
 pipx install baudhound        # or: uv tool install baudhound, or pip install baudhound
 ```
 
-[hwntools](https://github.com/reflex-hs/hwntools) installs it together with the other
-Reflex tools: `pip install hwntools`. The source lives in the hwntools repository under
-[`crates/baudhound`](https://github.com/reflex-hs/hwntools/tree/main/crates/baudhound); report issues
-at <https://github.com/reflex-hs/hwntools/issues>.
+[hwntools](https://github.com/hina-kura49/hwntools) installs it together with the other
+Rust tools: `pip install hwntools`. The source lives in the hwntools repository under
+[`crates/baudhound`](https://github.com/hina-kura49/hwntools/tree/main/crates/baudhound); report issues
+at <https://github.com/hina-kura49/hwntools/issues>.
 
 To build from source with Cargo:
 
 ```sh
 # latest version from GitHub (works today)
-cargo install --locked --git https://github.com/reflex-hs/hwntools baudhound
+cargo install --locked --git https://github.com/hina-kura49/hwntools baudhound
 
 # from crates.io (once published)
 cargo install --locked baudhound
@@ -213,7 +213,7 @@ Licensed under either of
 
 at your option.
 
-Copyright (c) 2026 Reflex Hardware Security.
+Copyright (c) 2026 hina-kura49.
 
 Unless you explicitly state otherwise, any contribution intentionally
 submitted for inclusion in the work by you, as defined in the Apache-2.0

@@ -51,7 +51,7 @@ starts with `from hwntools.learn.lab import ...`; there is nothing else to downl
     (`FakeUBoot`, `FakeLinuxShell`, `SimTube`), and every `UBoot`, `LinuxShell`, `autobaud`,
     `firmware`, `Flashrom` and `OpenOCD` call in the lessons is the real library code you
     would run against a board. `hwntools.learn.lab`
-    ([source](https://github.com/reflex-hs/hwntools/blob/main/src/hwntools/learn/lab.py))
+    ([source](https://github.com/hina-kura49/hwntools/blob/main/src/hwntools/learn/lab.py))
     only adds what the simulator does not have: a firmware image to find things in, an
     `sf read` command, a "loose cable", a console that garbles text at the wrong baud rate,
     and stand-ins for the `flashrom` and OpenOCD programs. The lessons say each time when a

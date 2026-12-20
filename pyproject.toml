@@ -11,7 +11,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Reflex Hardware Security" }]
+authors = [{ name = "hina-kura49" }]
 keywords = [
   "hardware-security", "hardware-hacking", "iot", "iot-security", "embedded",
   "embedded-security", "uart", "u-boot", "jtag", "swd", "openocd", "spi-flash",
@@ -81,12 +81,12 @@ docs = [
 hwn = "hwntools.cli:main"
 
 [project.urls]
-Homepage = "https://hwntools.reflex-hs.jp"
-Documentation = "https://hwntools.reflex-hs.jp"
-Source = "https://github.com/reflex-hs/hwntools"
-Issues = "https://github.com/reflex-hs/hwntools/issues"
-Discussions = "https://github.com/reflex-hs/hwntools/discussions"
-Changelog = "https://github.com/reflex-hs/hwntools/blob/main/CHANGELOG.md"
+Homepage = "https://hina-kura49.github.io/hwntools"
+Documentation = "https://hina-kura49.github.io/hwntools"
+Source = "https://github.com/hina-kura49/hwntools"
+Issues = "https://github.com/hina-kura49/hwntools/issues"
+Discussions = "https://github.com/hina-kura49/hwntools/discussions"
+Changelog = "https://github.com/hina-kura49/hwntools/blob/main/CHANGELOG.md"
 
 [tool.maturin]
 # The version comes from crates/hwntools-py/Cargo.toml; keep src/hwntools/__about__.py equal

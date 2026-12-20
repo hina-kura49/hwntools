@@ -44,7 +44,7 @@ def test_find_tool_not_installed_hint(monkeypatch: pytest.MonkeyPatch, tmp_path:
     msg = str(exc.value)
     assert "normally comes with hwntools" in msg
     assert "`pip install fwsift`" in msg
-    assert "cargo install --git https://github.com/reflex-hs/hwntools fwsift`" in msg
+    assert "cargo install --git https://github.com/hina-kura49/hwntools fwsift`" in msg
     assert "HWNTOOLS_FWSIFT" in msg
     with pytest.raises(ToolNotFoundError, match="pip install hwntools-mcpwarden"):
         find_tool("mcpwarden")
@@ -64,7 +64,7 @@ def test_find_tool_hint_without_prebuilt_wheels(
     msg = str(exc.value)
     assert "only where prebuilt binaries exist" in msg
     assert 'pip install "hwntools[tools]"' in msg
-    assert "cargo install --git https://github.com/reflex-hs/hwntools bootlint`" in msg
+    assert "cargo install --git https://github.com/hina-kura49/hwntools bootlint`" in msg
 
 
 @pytest.mark.parametrize(

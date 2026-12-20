@@ -92,4 +92,4 @@ when possible, the md5.
     tool) and prefer the network once you have it.
 
 A complete script is in
-[`examples/root_shell_exfil.py`](https://github.com/reflex-hs/hwntools/blob/main/examples/root_shell_exfil.py).
+[`examples/root_shell_exfil.py`](https://github.com/hina-kura49/hwntools/blob/main/examples/root_shell_exfil.py).

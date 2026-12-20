@@ -29,16 +29,16 @@ needed:
 pipx install fwsift        # or: uv tool install fwsift, or pip install fwsift
 ```
 
-[hwntools](https://github.com/reflex-hs/hwntools) installs it together with the other
-Reflex tools: `pip install hwntools`. The source lives in the hwntools repository under
-[`crates/fwsift`](https://github.com/reflex-hs/hwntools/tree/main/crates/fwsift); report issues
-at <https://github.com/reflex-hs/hwntools/issues>.
+[hwntools](https://github.com/hina-kura49/hwntools) installs it together with the other
+Rust tools: `pip install hwntools`. The source lives in the hwntools repository under
+[`crates/fwsift`](https://github.com/hina-kura49/hwntools/tree/main/crates/fwsift); report issues
+at <https://github.com/hina-kura49/hwntools/issues>.
 
 To build from source with Cargo:
 
 ```sh
 # latest version from GitHub (works today)
-cargo install --locked --git https://github.com/reflex-hs/hwntools fwsift
+cargo install --locked --git https://github.com/hina-kura49/hwntools fwsift
 
 # from crates.io (once published)
 cargo install --locked fwsift
@@ -47,7 +47,7 @@ cargo install --locked fwsift
 cargo install --locked --path .
 
 # build without any network code at all (drops the --osv feature)
-cargo install --locked --git https://github.com/reflex-hs/hwntools fwsift --no-default-features
+cargo install --locked --git https://github.com/hina-kura49/hwntools fwsift --no-default-features
 ```
 
 Building from source requires Rust 1.88 or newer.
@@ -370,7 +370,7 @@ Licensed under either of
 - Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
 - MIT license ([LICENSE-MIT](LICENSE-MIT))
 
-at your option. Copyright (c) 2026 Reflex Hardware Security.
+at your option. Copyright (c) 2026 hina-kura49.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you, as defined in the Apache-2.0 license, shall
