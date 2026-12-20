@@ -3,14 +3,14 @@
 !!! tip "The full guide"
     This page is a summary. The complete guide, with the commit conventions and how to add a
     simulator feature, is
-    [CONTRIBUTING.md](https://github.com/reflex-hs/hwntools/blob/main/CONTRIBUTING.md) on
-    GitHub. Ask questions in [Discussions](https://github.com/reflex-hs/hwntools/discussions),
+    [CONTRIBUTING.md](https://github.com/hina-kura49/hwntools/blob/main/CONTRIBUTING.md) on
+    GitHub. Ask questions in [Discussions](https://github.com/hina-kura49/hwntools/discussions),
     report vulnerabilities privately as described in
-    [SECURITY.md](https://github.com/reflex-hs/hwntools/blob/main/SECURITY.md), and follow the
-    [Code of Conduct](https://github.com/reflex-hs/hwntools/blob/main/CODE_OF_CONDUCT.md).
+    [SECURITY.md](https://github.com/hina-kura49/hwntools/blob/main/SECURITY.md), and follow the
+    [Code of Conduct](https://github.com/hina-kura49/hwntools/blob/main/CODE_OF_CONDUCT.md).
 
 Bug reports, fixes and new device support are welcome. Please open an
-[issue](https://github.com/reflex-hs/hwntools/issues) first for larger changes, so we can agree
+[issue](https://github.com/hina-kura49/hwntools/issues) first for larger changes, so we can agree
 on the approach before you spend time on it. Issues for the Rust tools (fwsift, bootlint,
 baudhound, mcpwarden) go to the same tracker.
 
@@ -22,7 +22,7 @@ board, adapter, U-Boot or OpenOCD version, and the console output with secrets r
 ## Development setup
 
 ```console
-git clone https://github.com/reflex-hs/hwntools.git
+git clone https://github.com/hina-kura49/hwntools.git
 cd hwntools
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
@@ -30,7 +30,7 @@ pip install -e ".[dev]"
 
 ## Repository layout
 
-The repository holds the Python package (`src/hwntools/`, `tests/`, `docs/`) and the Reflex
+The repository holds the Python package (`src/hwntools/`, `tests/`, `docs/`) and the
 Rust tools as one Cargo workspace under `crates/` (`fwsift`, `bootlint`, `baudhound`,
 `mcpwarden`), each with its own `Cargo.toml`, README, changelog and licenses (MIT or
 Apache-2.0). Work on the tools needs a Rust toolchain ([rustup](https://rustup.rs)); the Python
@@ -89,7 +89,7 @@ runnable; if one needs hardware, show the simulator version too.
 ## License
 
 By contributing you agree that your contributions are licensed under the project's
-[MIT license](https://github.com/reflex-hs/hwntools/blob/main/LICENSE), or, for code under
+[MIT license](https://github.com/hina-kura49/hwntools/blob/main/LICENSE), or, for code under
 `crates/`, under MIT or Apache-2.0 as stated in each crate. The illustrations in
-`docs/art/` come from [Reflex Design](https://github.com/reflex-hs/reflex-design) and are
+`docs/art/` come from [hwn-design](https://github.com/hina-kura49/hwn-design) and are
 licensed separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

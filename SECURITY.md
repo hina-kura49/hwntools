@@ -15,9 +15,8 @@ hwntools is pre-1.0. Security fixes go into the latest minor release only.
 requests.**
 
 Report privately through GitHub's
-[private vulnerability reporting](https://github.com/reflex-hs/hwntools/security/advisories/new)
-(Security tab, "Report a vulnerability"). If you cannot use GitHub, email
-**contact@reflex-hs.jp** with "hwntools security" in the subject.
+[private vulnerability reporting](https://github.com/hina-kura49/hwntools/security/advisories/new)
+(Security tab, "Report a vulnerability").
 
 Please include:
 
@@ -49,5 +48,5 @@ Out of scope: vulnerabilities in the devices you test with hwntools (report thos
 device vendor), in third-party tools such as unblob, binwalk, flashrom or OpenOCD (report
 upstream), and findings that need an attacker who already controls your workstation.
 
-The Reflex Rust tools (fwsift, bootlint, baudhound, mcpwarden) live in this repository under
+The Rust tools (fwsift, bootlint, baudhound, mcpwarden) live in this repository under
 `crates/`: report vulnerabilities in them here, the same way.

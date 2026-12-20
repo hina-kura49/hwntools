@@ -14,7 +14,7 @@ the submodules below.
 | [`hwntools.openocd`](openocd.md) *(experimental)* | OpenOCD TCL RPC client |
 | [`hwntools.spiflash`](spiflash.md) *(experimental)* | flashrom wrapper |
 | [`hwntools.firmware`](firmware.md) | entropy, signatures, carving, `unpack()` and `analyze()` |
-| [`hwntools.tools`](tools.md) *(experimental)* | wrappers for the Reflex Rust CLIs |
+| [`hwntools.tools`](tools.md) *(experimental)* | wrappers for the Rust CLIs |
 | [`hwntools.sim`](sim.md) | simulated U-Boot and Linux consoles |
 | [`hwntools.util`](util.md) | packing, hexdump, xor, cyclic patterns, CRCs |
 | [`hwntools.context`, `hwntools.log`](context.md) | global settings and pwntools-style logging |

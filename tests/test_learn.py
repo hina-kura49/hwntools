@@ -49,7 +49,7 @@ def test_lessons_are_numbered_and_have_files() -> None:
         assert (SRC / "exercises" / lesson.filename).is_file()
         assert (SRC / "solutions" / lesson.filename).is_file()
         assert len(lesson.hints) == 3
-        assert docs_url(lesson).startswith("https://hwntools.reflex-hs.jp/learn/0")
+        assert docs_url(lesson).startswith("https://hina-kura49.github.io/hwntools/learn/0")
     with pytest.raises(ValueError, match="no lesson 9"):
         get_lesson(9)
 

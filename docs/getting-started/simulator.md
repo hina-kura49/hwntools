@@ -100,7 +100,7 @@ with PtyBridge(FakeUBoot(memory=image, autoboot_delay=3)) as bridge:
 ```
 
 The repository has the same script as
-[`examples/dry_run_simulator.py`](https://github.com/reflex-hs/hwntools/blob/main/examples/dry_run_simulator.py).
+[`examples/dry_run_simulator.py`](https://github.com/hina-kura49/hwntools/blob/main/examples/dry_run_simulator.py).
 
 You can also drive the `hwn` command against a bridge. Keep the bridge open in one Python
 process (with a long `autoboot_delay`, say `30`, so the countdown is still running when you

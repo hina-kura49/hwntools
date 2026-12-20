@@ -19,9 +19,8 @@ endpoints or send anything over the network.
 > that is fine in context (false positives). Treat findings as review
 > pointers. A clean run does not mean a setup is secure.
 
-The checks are based on defect classes that Reflex Hardware Security keeps
-running into while auditing AI-agent and MCP open-source projects
-(see [AI エージェントと MCP サーバに潜む脆弱性](https://reflex-hs.jp/research/ai-agent-mcp/), in Japanese),
+The checks are based on defect classes that keep turning up in audits of
+AI-agent and MCP open-source projects,
 plus well-known MCP risks such as tool poisoning and supply-chain pulls.
 
 ## Install
@@ -37,10 +36,10 @@ pipx install hwntools-mcpwarden        # or: uv tool install hwntools-mcpwarden,
 On PyPI the package is called `hwntools-mcpwarden` (the name `mcpwarden` is too close to an
 existing project there); the command it installs is `mcpwarden`.
 
-[hwntools](https://github.com/reflex-hs/hwntools) installs it together with the other
-Reflex tools: `pip install hwntools`. The source lives in the hwntools repository under
-[`crates/mcpwarden`](https://github.com/reflex-hs/hwntools/tree/main/crates/mcpwarden); report issues
-at <https://github.com/reflex-hs/hwntools/issues>.
+[hwntools](https://github.com/hina-kura49/hwntools) installs it together with the other
+Rust tools: `pip install hwntools`. The source lives in the hwntools repository under
+[`crates/mcpwarden`](https://github.com/hina-kura49/hwntools/tree/main/crates/mcpwarden); report issues
+at <https://github.com/hina-kura49/hwntools/issues>.
 
 To build from source with Cargo:
 
@@ -48,7 +47,7 @@ Building from source requires Rust 1.88 or newer.
 
 ```sh
 # latest version from GitHub (works today)
-cargo install --locked --git https://github.com/reflex-hs/hwntools mcpwarden
+cargo install --locked --git https://github.com/hina-kura49/hwntools mcpwarden
 
 # from crates.io (once published)
 cargo install --locked mcpwarden
@@ -223,7 +222,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo install --locked --git https://github.com/reflex-hs/hwntools mcpwarden
+      - run: cargo install --locked --git https://github.com/hina-kura49/hwntools mcpwarden
       - run: mcpwarden scan . --sarif -o mcpwarden.sarif --fail-on none
       - uses: github/codeql-action/upload-sarif@v3
         with:

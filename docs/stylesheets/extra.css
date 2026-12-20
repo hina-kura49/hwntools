@@ -1,4 +1,4 @@
-/* hwntools docs theme: Reflex Design palette (tokens from github.com/reflex-hs/reflex-design). */
+/* hwntools docs theme: hwn-design palette (tokens from github.com/hina-kura49/hwn-design). */
 
 :root {
   --rx-primary: #6d58f0;
@@ -62,7 +62,7 @@
   color: var(--rx-ink);
 }
 
-/* Feature cards with the Reflex illustrations. */
+/* Feature cards with the hwn-design illustrations. */
 .md-typeset .grid.cards > ul > li {
   border-radius: 0.8rem;
 }

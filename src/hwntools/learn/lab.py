@@ -283,12 +283,12 @@ class OpenOCDStandIn:
 
 
 # --------------------------------------------------------------------------- final lesson
-_K = b"reflex-lab"
+_K = b"hwntools-lab"
 _SECRET = bytes(
     a ^ b
-    for a, b in zip(base64.b64decode("NCknKx4LWVwRPRYQCxw6DUMcVQEZOgEeVghQ"), _K * 4, strict=False)
+    for a, b in zip(base64.b64decode("LjsvMxQcGENdMwUXBQcxAQEfWBBGMwYQWwcT"), _K * 4, strict=False)
 )
-_STOP = bytes(a ^ b for a, b in zip(base64.b64decode("AB0KDQc="), _K, strict=False)).decode()
+_STOP = bytes(a ^ b for a, b in zip(base64.b64decode("Gg8CFQ0="), _K, strict=False)).decode()
 
 
 def ctf_device() -> SimTube:

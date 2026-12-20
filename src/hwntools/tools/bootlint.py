@@ -1,7 +1,7 @@
 """Wrapper for ``bootlint``: audit U-Boot env, FIT/DTB/DTS and kernel configs.
 
-https://github.com/reflex-hs/hwntools/tree/main/crates/bootlint (installed with hwntools as
-``bootlint``, or ``cargo install --git https://github.com/reflex-hs/hwntools bootlint``)
+https://github.com/hina-kura49/hwntools/tree/main/crates/bootlint (installed with hwntools as
+``bootlint``, or ``cargo install --git https://github.com/hina-kura49/hwntools bootlint``)
 """
 
 from __future__ import annotations

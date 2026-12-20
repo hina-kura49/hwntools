@@ -1,7 +1,7 @@
 """Wrapper for ``baudhound``: find the UART and its settings in a logic-analyzer capture.
 
-https://github.com/reflex-hs/hwntools/tree/main/crates/baudhound (installed with hwntools as
-``baudhound``, or ``cargo install --git https://github.com/reflex-hs/hwntools baudhound``)
+https://github.com/hina-kura49/hwntools/tree/main/crates/baudhound (installed with hwntools as
+``baudhound``, or ``cargo install --git https://github.com/hina-kura49/hwntools baudhound``)
 """
 
 from __future__ import annotations

@@ -175,8 +175,8 @@ $ hwn autobaud --port /dev/ttyUSB0 --listen --time 2
 ```
 
 For a **logic-analyzer capture** instead of a live port, `autobaud_from_capture()` runs the
-external [`baudhound`](https://github.com/reflex-hs/hwntools/tree/main/crates/baudhound) tool (see
-[Installation](../getting-started/installation.md#the-reflex-rust-tools)), which also finds
+external [`baudhound`](https://github.com/hina-kura49/hwntools/tree/main/crates/baudhound) tool (see
+[Installation](../getting-started/installation.md#the-rust-tools)), which also finds
 the framing and inverted lines:
 
 ```python

@@ -1,12 +1,12 @@
-# Reflex tools
+# Rust tools
 
 !!! info "Experimental"
     Tested against recorded tool output only so far; the API may change in minor releases.
 
-Wrappers for the Reflex Rust CLIs (source in
-[`crates/`](https://github.com/reflex-hs/hwntools/tree/main/crates) of the hwntools repository).
+Wrappers for the Rust CLIs (source in
+[`crates/`](https://github.com/hina-kura49/hwntools/tree/main/crates) of the hwntools repository).
 `pip install hwntools` installs them on most platforms; see
-[Installation](../getting-started/installation.md#the-reflex-rust-tools).
+[Installation](../getting-started/installation.md#the-rust-tools).
 
 ::: hwntools.tools
     options:

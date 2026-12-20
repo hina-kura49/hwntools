@@ -1,9 +1,9 @@
-"""Thin wrappers around the standalone Reflex Rust CLIs.
+"""Thin wrappers around the standalone Rust CLIs.
 
 The tools live in this repository under ``crates/`` and are published on PyPI as prebuilt
 binaries. ``pip install hwntools`` installs all four without a Rust toolchain on Linux
 (x86_64/aarch64), macOS and Windows x86_64; elsewhere ``pip install "hwntools[tools]"`` or
-``cargo install --git https://github.com/reflex-hs/hwntools <name>`` builds them from source.
+``cargo install --git https://github.com/hina-kura49/hwntools <name>`` builds them from source.
 hwntools runs it with ``--json`` and parses the result into dataclasses:
 
 * :func:`fwsift.scan` - firmware rootfs / image triage

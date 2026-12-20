@@ -20,7 +20,7 @@ Python file. Then triage the firmware you pulled out.</p>
 
 <p class="hwn-actions hwn-in" markdown>
 [Get started](learn/index.md){ .md-button .md-button--primary }
-[GitHub](https://github.com/reflex-hs/hwntools){ .md-button }
+[GitHub](https://github.com/hina-kura49/hwntools){ .md-button }
 </p>
 
 </div>
@@ -196,7 +196,7 @@ Flashrom().read(<u>"flash.bin"</u>)</code></pre>
 <div class="hwn-section" markdown="0">
 <div class="hwn-stages__head hwn-in">
 <p class="hwn-big">Install in one line.<br><span>Script the board today.</span></p>
-<p class="hwn-stages__sub">A Rust core and the Reflex Rust tools, prebuilt in the wheel. Nothing to compile, nothing else to set up.</p>
+<p class="hwn-stages__sub">A Rust core and the Rust tools, prebuilt in the wheel. Nothing to compile, nothing else to set up.</p>
 </div>
 <div class="hwn-install hwn-in">
 <div class="hwn-install__main">
@@ -235,22 +235,22 @@ Flashrom().read(<u>"flash.bin"</u>)</code></pre>
 <p class="hwn-stages__sub">MIT licensed. Questions, new boards and fixes are all welcome, and the simulator means you can help without hardware.</p>
 </div>
 <div class="hwn-community">
-<a class="hwn-card hwn-in hwn-card--1" href="https://github.com/reflex-hs/hwntools/discussions">
+<a class="hwn-card hwn-in hwn-card--1" href="https://github.com/hina-kura49/hwntools/discussions">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9h0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg>
 <b>Discussions</b><span>Ask a question, share a board, show what you found.</span><em>Join →</em></a>
-<a class="hwn-card hwn-in hwn-card--2" href="https://github.com/reflex-hs/hwntools/labels/good%20first%20issue">
+<a class="hwn-card hwn-in hwn-card--2" href="https://github.com/hina-kura49/hwntools/labels/good%20first%20issue">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
 <b>Good first issues</b><span>Small, scoped tasks for a first pull request.</span><em>Pick one →</em></a>
 <a class="hwn-card hwn-in hwn-card--3" href="contributing/">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
 <b>Contributing</b><span>Set up, run the tests against the simulator, open a PR.</span><em>Read the guide →</em></a>
-<a class="hwn-card hwn-in hwn-card--4" href="https://github.com/reflex-hs/hwntools/security/advisories/new">
+<a class="hwn-card hwn-in hwn-card--4" href="https://github.com/hina-kura49/hwntools/security/advisories/new">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
 <b>Report a vulnerability</b><span>Privately, through GitHub's advisory form.</span><em>Report →</em></a>
 </div>
 <div class="hwn-band hwn-in">
-<p><b>hwntools is built by Reflex Hardware Security.</b> Hardware security assessments for robots, drones, edge AI and IoT devices.</p>
-<p class="hwn-band__links"><a class="md-button md-button--primary" href="https://github.com/reflex-hs/hwntools">Star on GitHub</a><a class="hwn-more" href="https://reflex-hs.jp">reflex-hs.jp <span>→</span></a></p>
+<p><b>hwntools is open source.</b> MIT licensed and developed in the open on GitHub.</p>
+<p class="hwn-band__links"><a class="md-button md-button--primary" href="https://github.com/hina-kura49/hwntools">Star on GitHub</a></p>
 </div>
 </div>
 

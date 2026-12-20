@@ -15,7 +15,7 @@ readme = "README.md"
 requires-python = ">=3.8"
 license = "MIT OR Apache-2.0"
 license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
-authors = [{ name = "Reflex Hardware Security" }]
+authors = [{ name = "hina-kura49" }]
 keywords = ["mcp", "security", "linter", "sarif", "llm"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -29,10 +29,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/reflex-hs/hwntools/tree/main/crates/mcpwarden"
-Source = "https://github.com/reflex-hs/hwntools/tree/main/crates/mcpwarden"
-Issues = "https://github.com/reflex-hs/hwntools/issues"
-Changelog = "https://github.com/reflex-hs/hwntools/blob/main/crates/mcpwarden/CHANGELOG.md"
+Homepage = "https://github.com/hina-kura49/hwntools/tree/main/crates/mcpwarden"
+Source = "https://github.com/hina-kura49/hwntools/tree/main/crates/mcpwarden"
+Issues = "https://github.com/hina-kura49/hwntools/issues"
+Changelog = "https://github.com/hina-kura49/hwntools/blob/main/crates/mcpwarden/CHANGELOG.md"
 
 [tool.maturin]
 bindings = "bin"

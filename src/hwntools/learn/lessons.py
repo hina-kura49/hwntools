@@ -264,7 +264,7 @@ def _check_ctf(module: ModuleType, workdir: Path) -> CheckResult:
 
 
 # ----------------------------------------------------------------------------- texts
-_DOCS = "https://hwntools.reflex-hs.jp/learn/"
+_DOCS = "https://hina-kura49.github.io/hwntools/learn/"
 
 LESSONS: list[Lesson] = [
     Lesson(

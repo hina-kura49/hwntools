@@ -3,8 +3,8 @@
 Thanks for helping make hardware assessments easier to script. Bug reports, fixes, docs,
 simulator improvements and reports from real hardware are all welcome.
 
-- Questions and ideas: [GitHub Discussions](https://github.com/reflex-hs/hwntools/discussions)
-- Bugs and concrete feature requests: [issues](https://github.com/reflex-hs/hwntools/issues/new/choose),
+- Questions and ideas: [GitHub Discussions](https://github.com/hina-kura49/hwntools/discussions)
+- Bugs and concrete feature requests: [issues](https://github.com/hina-kura49/hwntools/issues/new/choose),
   also for fwsift, bootlint, baudhound and mcpwarden (they live in this repository now; mention
   the tool in the title, for example `fwsift: ...`)
 - Security problems in hwntools or the Rust tools: **do not open a public issue**, see [SECURITY.md](SECURITY.md)
@@ -12,7 +12,7 @@ simulator improvements and reports from real hardware are all welcome.
 By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 If you are looking for a first task, the
-[`good first issue`](https://github.com/reflex-hs/hwntools/labels/good%20first%20issue) label
+[`good first issue`](https://github.com/hina-kura49/hwntools/labels/good%20first%20issue) label
 lists small, well-scoped issues with pointers to the code. For anything larger than a bug fix,
 please open an issue or a discussion first so we can agree on the approach before you spend
 time on it.
@@ -21,7 +21,7 @@ time on it.
 
 `uart`, `openocd`, `spiflash` and `tools` are still marked experimental because they have only
 been tested against simulated devices and recorded tool output. If you ran hwntools on a board,
-the [hardware report template](https://github.com/reflex-hs/hwntools/issues/new?template=hardware_support.yml)
+the [hardware report template](https://github.com/hina-kura49/hwntools/issues/new?template=hardware_support.yml)
 asks for what we need: the board, adapter, U-Boot / OpenOCD / flashrom version, and the console
 output **with secrets removed**. Only share output from devices you own or are allowed to test.
 
@@ -57,7 +57,7 @@ tools from `crates/`, installed from PyPI as prebuilt wheels.
 With [uv](https://docs.astral.sh/uv/):
 
 ```console
-git clone https://github.com/reflex-hs/hwntools.git
+git clone https://github.com/hina-kura49/hwntools.git
 cd hwntools
 uv venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 uv pip install -e ".[dev,docs]"
@@ -66,7 +66,7 @@ uv pip install -e ".[dev,docs]"
 With plain pip:
 
 ```console
-git clone https://github.com/reflex-hs/hwntools.git
+git clone https://github.com/hina-kura49/hwntools.git
 cd hwntools
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,docs]"
@@ -149,7 +149,7 @@ Code style in short: line length 100, type hints everywhere in `src/` (the packa
 
 ## Documentation
 
-The site at <https://hwntools.reflex-hs.jp> is built with
+The site at <https://hina-kura49.github.io/hwntools> is built with
 [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and
 [mkdocstrings](https://mkdocstrings.github.io/). Pages live in `docs/`, the API reference is
 generated from docstrings, and the CLI page from the real `hwn` argument parser.
@@ -228,5 +228,5 @@ Maintainers review pull requests, usually within a few days. Releases are descri
 By contributing you agree that your contributions are licensed under the project's
 [MIT license](LICENSE), or, for code under `crates/`, under MIT or Apache-2.0 as stated in each
 crate. The illustrations in `docs/art/` come from
-[Reflex Design](https://github.com/reflex-hs/reflex-design) and are licensed separately under
+[hwn-design](https://github.com/hina-kura49/hwn-design) and are licensed separately under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
